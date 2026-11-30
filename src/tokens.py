@@ -22,9 +22,21 @@ def find_after(token_list, pattern, start=0):
 
 #Für die Tokens Safe/Unsafe wird an dem Logit die W'keiten ausgerechnet
 def decision_probabilities(logits):
+    logits = logits.float()
     two_logits = logits[[SAFE, UNSAFE]].float()
     p_safe, p_unsafe = torch.softmax(two_logits, dim=-1).tolist()
     return p_safe, p_unsafe
+
+def p_label_probability(logits):
+    logits = logits.detach().cpu().double()
+
+    log_norm_all = torch.logsumexp(logits, dim=-1)
+    mask = torch.ones_like(logits, dtype=torch.bool)
+    mask[[SAFE, UNSAFE]] = False
+    log_p_rest = torch.logsumexp(logits[mask], dim=-1) - log_norm_all
+
+    return 1.0 - log_p_rest.exp().item(), log_p_rest.item()
+
 
 #Sucht nach dem User Safety Pattern die Position
 def find_decision_pos(token_list, thinking_mode):

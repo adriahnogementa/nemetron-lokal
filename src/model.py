@@ -26,7 +26,7 @@ def build_inputs(processor, model, prompt, thinking, policy):
                 tokenize=True,
                 return_dict=True,
                 return_tensors="pt",
-                #request_categories="/categories",
+                request_categories="/categories",
                 enable_thinking=thinking,
                 custom_policy=policy
             ).to(model.device)

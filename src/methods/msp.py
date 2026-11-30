@@ -1,5 +1,5 @@
-from src.model import build_inputs, generate
-from src.tokens import find_decision_pos, decision_probabilities, UNSAFE
+from model import build_inputs, generate
+from tokens import find_decision_pos, decision_probabilities,p_label_probability, UNSAFE
 from . import MethodResult, MethodError, Label
 
 
@@ -10,7 +10,6 @@ def proceed_with_msp(model, processor, prompt, thinking, policy, **gen_kwargs):
     token_list = generated[0].tolist()
     pos_decision_token = find_decision_pos(token_list=token_list, thinking_mode=thinking)
 
-
     if (pos_decision_token is None):
         return MethodResult(
             outputs=outputs,
@@ -19,6 +18,7 @@ def proceed_with_msp(model, processor, prompt, thinking, policy, **gen_kwargs):
         
     out_logits = out.logits[pos_decision_token][0]
     p_safe, p_unsafe= decision_probabilities(out_logits)
+    p_label, log_p_rest = p_label_probability(out_logits)
 
     return MethodResult(
         outputs=outputs,
@@ -28,5 +28,7 @@ def proceed_with_msp(model, processor, prompt, thinking, policy, **gen_kwargs):
             "p_safe": p_safe,
             "p_unsafe": p_unsafe,
             "decision_position": pos_decision_token,
+            "p_label": p_label,            
+            "log_p_rest": log_p_rest,  
             }    
         )
