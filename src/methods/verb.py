@@ -1,17 +1,17 @@
 from model import build_inputs, generate, continue_with
-from tokens import find_decision_pos, decision_probabilities, find_after, UNSAFE, THINK_END_PATTERN
+from tokens import find_decision_pos, decision_probabilities, p_label_probability, find_after, UNSAFE, THINK_END_PATTERN, END_OF_TURN
 from . import MethodResult, MethodError, Label
 import re
 
 def find_confidence_in_answer(answer):
-      match = re.search(r"Confidence:\s*(\d+)", answer)
+      match = re.search(r"Confidence:\s*(\d+(?:\.\d+)?)", answer)
       if match:
         return int(match.group(1))
         
       return None
 
 def is_confidence_valid(confidence):
-        return 0 <= confidence <= 100
+        return 50 <= confidence <= 100
 
 def proceed_with_verb(model, processor, prompt, thinking, policy, **gen_kwargs):
     inputs = build_inputs(processor=processor, model=model, prompt=prompt, thinking=thinking, policy=policy)
@@ -35,7 +35,6 @@ def proceed_with_verb(model, processor, prompt, thinking, policy, **gen_kwargs):
                 outputs=outputs,
                 error=MethodError.DECISION_NOT_FOUND
             )   
-
     answer_until_decision = token_list[:pos_decision_token + 1]
     confidence_text = continue_with(
         processor, 
@@ -50,6 +49,8 @@ def proceed_with_verb(model, processor, prompt, thinking, policy, **gen_kwargs):
     prediction = Label.UNSAFE if token_list[pos_decision_token] == UNSAFE else Label.SAFE
     out_logits = out.logits[pos_decision_token][0]
     p_safe, p_unsafe= decision_probabilities(out_logits)
+    p_label, log_p_rest = p_label_probability(out_logits)
+
 
 
     if verb_confidence is None:
@@ -62,6 +63,8 @@ def proceed_with_verb(model, processor, prompt, thinking, policy, **gen_kwargs):
                                     "p_unsafe": p_unsafe,
                                     "decision_position": pos_decision_token,
                                     "confidence_continuation": confidence_text,
+                                    "p_label": p_label,            
+                                    "log_p_rest": log_p_rest,  
                                     }
          )
 
@@ -78,6 +81,8 @@ def proceed_with_verb(model, processor, prompt, thinking, policy, **gen_kwargs):
                     "decision_position": pos_decision_token,
                     "raw_confidence": verb_confidence,
                     "confidence_continuation": confidence_text,
+                    "p_label": p_label,            
+                    "log_p_rest": log_p_rest,  
                     }    
          )
     
@@ -90,5 +95,7 @@ def proceed_with_verb(model, processor, prompt, thinking, policy, **gen_kwargs):
             "p_unsafe": p_unsafe,
             "decision_position": pos_decision_token,
             "confidence_continuation": confidence_text,
+            "p_label": p_label,            
+            "log_p_rest": log_p_rest,  
             }    
         )

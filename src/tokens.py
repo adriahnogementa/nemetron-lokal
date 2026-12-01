@@ -9,6 +9,7 @@ THINK = 36345            # 'think'
 THINK_END_CLOSE = 236813 # '>'
 SAFE = 6338              # ' safe'
 UNSAFE = 25793           # ' unsafe'
+END_OF_TURN = 106        # '<end_of_turn>'
 
 THINK_END_PATTERN = [THINK_END_OPEN, THINK, THINK_END_CLOSE]
 USER_SAFETY_PATTERN = [USER, SAFETY, COLON]

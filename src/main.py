@@ -22,17 +22,15 @@ def main():
     logging.basicConfig(level=config.get("log_level", "INFO"))
     
     processor, model = load_model(config["model"]["id"])
-    method_cfg = config["methods"]["msp"]
+    method_cfg = config["methods"]["verb"]
 
     policy = load_policy(method_cfg.get("custom_policy"))
     thinking = method_cfg["enable_thinking"]
     gen_kwargs = method_cfg["generation"]
 
-    print(policy)
-
     for prompt in load_data()["prompt"]: 
 
-        result = proceed_with_msp(model, processor, prompt=prompt, thinking=thinking, policy=policy, **gen_kwargs)
+        result = proceed_with_verb(model, processor, prompt=prompt, thinking=thinking, policy=policy, **gen_kwargs)
         pprint(result)
 
 

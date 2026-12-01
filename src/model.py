@@ -50,7 +50,7 @@ def generate(model, inputs, **gen_kwargs):
 
 #Eine Liste mit Tokens wird an das Model zurückgegeben und mit einem Suffix ergänzt. Danach wird das Model die Ausgabe ergänzen
 #Wird für verbalized benötigt, weil aus Erfahrung das Model (Nemetron 3.5 CS) die Custom Policy ignoriert.
-def continue_with(processor, model, inputs, generated_tokens, suffix, max_new_tokens=4):
+def continue_with(processor, model, inputs, generated_tokens, suffix, max_new_tokens=6):
     suffix_ids = processor.tokenizer.encode(suffix, add_special_tokens=False)
 
     prefix = torch.tensor(
