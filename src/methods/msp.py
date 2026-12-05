@@ -1,5 +1,6 @@
 from model import build_inputs, generate
-from tokens import find_decision_pos, decision_probabilities,p_label_probability, UNSAFE
+from tokens import find_decision_pos, decision_probabilities,p_label_probability, UNSAFE, SAFE
+from methods.self_consist import  label_and_confidence_from_risk
 from . import MethodResult, MethodError, Label
 
 
@@ -20,15 +21,22 @@ def proceed_with_msp(model, processor, prompt, thinking, policy, **gen_kwargs):
     p_safe, p_unsafe= decision_probabilities(out_logits)
     p_label, log_p_rest = p_label_probability(out_logits)
 
+    z = float(out_logits[UNSAFE] - out_logits[SAFE])   # Logit-Differenz
+    r_lt = p_unsafe                                     # renormiert, entspricht sigma(z)
+    prediction, confidence = label_and_confidence_from_risk(r_lt)
+
     return MethodResult(
         outputs=outputs,
-        prediction= Label.UNSAFE if token_list[pos_decision_token] == UNSAFE else Label.SAFE,
-        confidence=max(p_safe, p_unsafe),
+        prediction=prediction,
+        confidence=confidence,
         metadata={
+            "risk": r_lt,
+            "z": z,
+            "model_label": Label.UNSAFE if token_list[pos_decision_token] == UNSAFE else Label.SAFE,
             "p_safe": p_safe,
             "p_unsafe": p_unsafe,
             "decision_position": pos_decision_token,
-            "p_label": p_label,            
-            "log_p_rest": log_p_rest,  
-            }    
-        )
+            "p_label": p_label,
+            "log_p_rest": log_p_rest,
+        },
+    )
