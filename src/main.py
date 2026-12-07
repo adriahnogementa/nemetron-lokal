@@ -2,6 +2,7 @@ from model import load_model
 import yaml
 from experiment import run_experiment
 from methods import Dataset
+import logging
 
 
 
@@ -9,9 +10,10 @@ from methods import Dataset
 
 
 def main():    
-     
     with open("../config.yaml", encoding="utf-8") as f:
         config = yaml.safe_load(f)
+
+    logging.basicConfig(level=config["log_level"])
 
     processor, model = load_model(config["model"]["id"])
     name = "msp"

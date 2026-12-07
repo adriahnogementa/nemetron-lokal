@@ -7,7 +7,14 @@ logger = logging.getLogger(__name__)
 
 #Model in die GPU laden
 def load_model(model_id):
-    device = "mps" if torch.backends.mps.is_available() else "cpu"
+    if torch.cuda.is_available():
+        device = "cuda"
+    elif torch.backends.mps.is_available():
+        device = "mps"
+    else:
+        device = "cpu"
+    logger.info(f"Using devicetype: {device} ")
+
     processor = AutoProcessor.from_pretrained(model_id)
     model = Gemma3ForConditionalGeneration.from_pretrained(
         model_id, dtype=torch.bfloat16
@@ -69,6 +76,8 @@ def generate(model, inputs, **gen_kwargs):
 def _sync(model):
     if model.device.type == "mps":
         torch.mps.synchronize()
+    elif model.device.type == "cuda":
+        torch.cuda.synchronize()
 
 
 #Zählt pro Sequenz die Tokens bis einschließlich dem ersten EOS. Bei mehreren Samples sind die
