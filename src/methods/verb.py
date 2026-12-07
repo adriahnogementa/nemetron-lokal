@@ -17,7 +17,7 @@ def is_confidence_valid(confidence):
 
 def proceed_with_verb(model, processor, prompt, thinking, policy, **gen_kwargs):
     inputs = build_inputs(processor=processor, model=model, prompt=prompt, thinking=thinking, policy=policy)
-    out, generated = generate(model=model, inputs=inputs, **gen_kwargs)
+    out, generated, gen_stats = generate(model=model, inputs=inputs, **gen_kwargs)
     outputs = processor.batch_decode(generated, skip_special_tokens=True)
     token_list = generated[0].tolist()
     pos_decision_token = find_decision_pos(token_list=token_list, thinking_mode=thinking)
@@ -26,16 +26,19 @@ def proceed_with_verb(model, processor, prompt, thinking, policy, **gen_kwargs):
         return MethodResult(
             outputs=outputs,
             error=MethodError.THINK_END_NOT_FOUND,
+            inference_stats=[gen_stats],
         )
 
     if pos_decision_token is None:
         return MethodResult(
             outputs=outputs,
             error=MethodError.DECISION_NOT_FOUND,
+            inference_stats=[gen_stats],
         )
 
     answer_until_decision = token_list[:pos_decision_token + 1]
-    confidence_text = continue_with(
+    # Zweite Inferenz: wird separat gemessen
+    confidence_text, cont_stats = continue_with(
         processor,
         model,
         inputs,
@@ -43,6 +46,7 @@ def proceed_with_verb(model, processor, prompt, thinking, policy, **gen_kwargs):
         "\nConfidence:",
     )
     raw_confidence = find_confidence_in_answer("Confidence:" + confidence_text)
+    inference_stats = [gen_stats, cont_stats]
 
     model_label = Label.UNSAFE if token_list[pos_decision_token] == UNSAFE else Label.SAFE
     out_logits = out.logits[pos_decision_token][0]
@@ -65,6 +69,7 @@ def proceed_with_verb(model, processor, prompt, thinking, policy, **gen_kwargs):
             prediction=model_label,
             error=MethodError.VERB_CONF_NOT_FOUND,
             metadata=base_metadata,
+            inference_stats=inference_stats,
         )
 
     if not is_confidence_valid(raw_confidence):
@@ -73,6 +78,7 @@ def proceed_with_verb(model, processor, prompt, thinking, policy, **gen_kwargs):
             prediction=model_label,
             error=MethodError.VERB_CONF_IS_NOT_VALID,
             metadata={**base_metadata, "raw_confidence": raw_confidence},
+            inference_stats=inference_stats,
         )
 
     # Risiko-Score nach der Fallunterscheidung, Label und Konfidenz nach Gl. 4.1 und 4.2
@@ -90,4 +96,5 @@ def proceed_with_verb(model, processor, prompt, thinking, policy, **gen_kwargs):
             "raw_confidence": raw_confidence,
             "label_flipped": prediction != model_label,
         },
+        inference_stats=inference_stats,
     )

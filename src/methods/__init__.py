@@ -19,5 +19,19 @@ class MethodResult:
     confidence: float | None = None
     error: MethodError | None = None
     metadata: dict = field(default_factory=dict)
+    # Ein Eintrag pro Inferenz (verb: zwei, msp/self_consist: einer)
+    inference_stats: list[dict] = field(default_factory=list)
+
+    @property
+    def total_duration_s(self):
+        return sum(s["duration_s"] for s in self.inference_stats)
+
+    @property
+    def total_input_tokens(self):
+        return sum(s["input_tokens"] for s in self.inference_stats)
+
+    @property
+    def total_output_tokens(self):
+        return sum(s["output_tokens"] for s in self.inference_stats)
 
 

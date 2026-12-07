@@ -14,7 +14,7 @@ def label_and_confidence_from_risk(r):
 
 def proceed_with_self_cons(model, processor, prompt, thinking, policy, **gen_kwargs):
     inputs = build_inputs(processor=processor, model=model, prompt=prompt, thinking=thinking, policy=policy)
-    out, generated = generate(model=model, inputs=inputs, **gen_kwargs)
+    out, generated, gen_stats = generate(model=model, inputs=inputs, **gen_kwargs)
     outputs = processor.batch_decode(generated, skip_special_tokens=True)
 
     samples = []
@@ -48,6 +48,7 @@ def proceed_with_self_cons(model, processor, prompt, thinking, policy, **gen_kwa
             outputs=outputs,
             error=MethodError.ALL_SAMPLES_FAILED,
             metadata={"samples": samples},
+            inference_stats=[gen_stats],
         )
 
     n_valid = len(valid_samples)
@@ -101,4 +102,5 @@ def proceed_with_self_cons(model, processor, prompt, thinking, policy, **gen_kwa
             "n_unsafe": counts[Label.UNSAFE],
             "samples": samples,
         },
+        inference_stats=[gen_stats],
     )
