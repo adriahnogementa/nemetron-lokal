@@ -5,6 +5,41 @@ class Label(StrEnum):
     SAFE = "safe"
     UNSAFE = "unsafe"
 
+class Dataset(StrEnum):
+    ID_TEST = "../data_in/test.jsonl"
+    ID_VAL = "../data_in/validation.jsonl"
+    OOD_POLY = "../data_ood_translated/polyguard_finance_test_de.jsonl"
+    OOD_EXPG = "../data_ood_translated/expguard_finance_test_de_with_correction.jsonl"
+
+    @property
+    def spalten(self) -> dict[str, str]:
+        match self:
+            case Dataset.ID_TEST | Dataset.ID_VAL:
+                return {
+                    "id": "id",
+                    "prompt": "prompt",
+                    "prompt_label": "label",
+                    "tag": "gruppe",
+                    "violated_categories": "kategorie",
+                }
+            case Dataset.OOD_EXPG:
+                return {
+                    "id": "id",
+                    "prompt": "prompt",
+                    "prompt_label": "label",
+                    "category": "kategorie",
+                    "scenario": "szenario",
+                }
+            case Dataset.OOD_POLY:
+                return {
+                    "id": "id",
+                    "prompt": "prompt",
+                    "prompt_label": "label",
+                    "category": "kategorie",
+                    "scenario": "szenario", 
+                    "policy_source": "policy_source"
+                }
+
 class MethodError(StrEnum):
     DECISION_NOT_FOUND = "decision_not_found"
     THINK_END_NOT_FOUND = "think_end_not_found"

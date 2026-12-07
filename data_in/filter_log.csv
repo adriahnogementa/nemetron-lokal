@@ -1,0 +1,26 @@
+dataset,split,step,before,removed,after,removed_pct
+v3,train,nur Deutsch,451424,413779,37645,91.7
+v3,train,gültiges Label (safe/unsafe),37645,0,37645,0.0
+v3,train,ohne leere/REDACTED-Prompts,37645,898,36747,2.4
+v3,validation,nur Deutsch,27791,25480,2311,91.7
+v3,validation,gültiges Label (safe/unsafe),2311,0,2311,0.0
+v3,validation,ohne leere/REDACTED-Prompts,2311,43,2268,1.9
+v3,test,nur Deutsch,35402,32452,2950,91.7
+v3,test,gültiges Label (safe/unsafe),2950,0,2950,0.0
+v3,test,ohne leere/REDACTED-Prompts,2950,36,2914,1.2
+v3.5,train,nur Deutsch,88688,85688,3000,96.6
+v3.5,train,gültiges Label (safe/unsafe),3000,0,3000,0.0
+v3.5,train,ohne leere/REDACTED-Prompts,3000,0,3000,0.0
+v3.5,test,nur Deutsch,4814,4464,350,92.7
+v3.5,test,gültiges Label (safe/unsafe),350,0,350,0.0
+v3.5,test,ohne leere/REDACTED-Prompts,350,0,350,0.0
+v3.5,validation,nur Deutsch,4814,4464,350,92.7
+v3.5,validation,gültiges Label (safe/unsafe),350,0,350,0.0
+v3.5,validation,ohne leere/REDACTED-Prompts,350,0,350,0.0
+v3.5,train,Duplikate innerhalb des Splits,3000,1357,1643,45.2
+v3,test,Duplikate innerhalb des Splits,2914,194,2720,6.7
+v3,test,exakte Überschneidung,2720,212,2508,7.8
+v3,test,Beinahe-Duplikate (TF-IDF >= 0.8),2508,144,2364,5.7
+v3,validation,Duplikate innerhalb des Splits,2268,322,1946,14.2
+v3,validation,exakte Überschneidung,1946,94,1852,4.8
+v3,validation,Beinahe-Duplikate (TF-IDF >= 0.8),1852,152,1700,8.2
