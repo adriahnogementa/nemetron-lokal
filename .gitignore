@@ -6,7 +6,6 @@ __pycache__/
 .venv/
 
 # Daten und Ergebnisse
-data_in/
 data_ood/
 results/
 eval/notebooks/generated/
