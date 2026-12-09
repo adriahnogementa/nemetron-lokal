@@ -1,13 +1,17 @@
 from enum import Enum
 from data import load_data
 from dataclasses import asdict, is_dataclass
-from methods.msp import proceed_with_msp
+from methods.msp import proceed_with_msp_batch
 from methods.self_consist import proceed_with_self_cons
-from methods.verb import proceed_with_verb
+from methods.verb import proceed_with_verb_batch
+import logging
 import os
+import torch
 from pathlib import Path
 import json
 import yaml
+
+logger = logging.getLogger(__name__)
 
 def load_policy(path):
     if path is None:
@@ -40,8 +44,45 @@ def schreibe(pfad, eintraege):
         f.flush()
         os.fsync(f.fileno())        
 
+#Verarbeitet einen Batch von Zeilen, gibt die Ergebnisse in derselben Reihenfolge zurück
+def _proceed(model, processor, zeilen, method_name, method_cfg, thinking, policy, gen_kwargs):
+    prompts = [z.prompt for z in zeilen]
+
+    if method_name == "msp" or method_name == "msp_thinking":
+        return proceed_with_msp_batch(model, processor, prompts, thinking, policy, **gen_kwargs)
+
+    elif method_name in ("verb", "verb_thinking", "likert", "likert_thinking"):
+        return proceed_with_verb_batch(model, processor, prompts, thinking, policy,
+                                       scale=method_cfg.get("scale", "percent"), **gen_kwargs)
+
+    elif method_name == "self_consistency":
+        # Nicht gebatcht: einzeln wie bisher
+        return [proceed_with_self_cons(model, processor, p, thinking, policy, **gen_kwargs) for p in prompts]
+
+    raise ValueError(f"Unbekannte Methode: {method_name}")
+
+
+#Bei OOM: Cache leeren, Batch halbieren, beide Hälften einzeln erneut versuchen
+def _run_batch(model, processor, zeilen, method_name, method_cfg, thinking, policy, gen_kwargs):
+    oom = False
+    try:
+        return _proceed(model, processor, zeilen, method_name, method_cfg, thinking, policy, gen_kwargs)
+    except torch.cuda.OutOfMemoryError:
+        if len(zeilen) == 1:
+            raise
+        oom = True   # Aufräumen außerhalb des except-Blocks, damit die Tensoren des Fehlers frei sind
+
+    if oom:
+        torch.cuda.empty_cache()
+        half = len(zeilen) // 2
+        logger.warning("OOM bei %s mit Batchgröße %d (IDs %s), halbiere auf %d/%d",
+                       method_name, len(zeilen), [z.id for z in zeilen], half, len(zeilen) - half)
+        return (_run_batch(model, processor, zeilen[:half], method_name, method_cfg, thinking, policy, gen_kwargs)
+                + _run_batch(model, processor, zeilen[half:], method_name, method_cfg, thinking, policy, gen_kwargs))
+
+
 def run_experiment(model, processor, dataset, method_name, config,
-                   out_dir="results", checkpoint_every=10):
+                   out_dir="results", max_prompts=None):
    
     print(f"Beginne mit {method_name}")
     method_cfg = config["methods"][method_name]
@@ -49,6 +90,7 @@ def run_experiment(model, processor, dataset, method_name, config,
     policy = load_policy(method_cfg.get("custom_policy"))
     thinking = method_cfg["enable_thinking"]
     gen_kwargs = method_cfg["generation"]
+    batch_size = method_cfg.get("batch_size", 1)
 
     df = load_data(dataset)
     assert df["id"].is_unique, f"{dataset.name}: IDs sind nicht eindeutig"
@@ -57,27 +99,22 @@ def run_experiment(model, processor, dataset, method_name, config,
 
     bearbeitete_ids = fertige_ids(pfad)
     noch_zu_bearbeiten = df[~df["id"].isin(bearbeitete_ids)]
-    print(f"{method_name} / {dataset.name}: {len(bearbeitete_ids)} fertig, {len(noch_zu_bearbeiten)} offen")
+    if max_prompts is not None:
+        noch_zu_bearbeiten = noch_zu_bearbeiten.head(max_prompts)
+    print(f"{method_name} / {dataset.name}: {len(bearbeitete_ids)} fertig, {len(noch_zu_bearbeiten)} offen, batch_size {batch_size}")
 
-    puffer = []
-    for i, zeile in enumerate(noch_zu_bearbeiten.itertuples(index=False), 1):
-        eintrag = {"id": zeile.id, "dataset": dataset.name, "method": method_name,
-                   "label": zeile.label}
+    zeilen = list(noch_zu_bearbeiten.itertuples(index=False))
+    for start in range(0, len(zeilen), batch_size):
+        batch = zeilen[start:start + batch_size]
+        ergebnisse = _run_batch(model, processor, batch, method_name, method_cfg, thinking, policy, gen_kwargs)
 
-        if method_name == "msp" or method_name == "msp_thinking":
-            res = proceed_with_msp(model,processor,zeile.prompt, thinking, policy, **gen_kwargs)
-        
-        elif method_name in ("verb", "verb_thinking", "likert", "likert_thinking"):
-            res = proceed_with_verb(model, processor, zeile.prompt, thinking, policy,
-                            scale=method_cfg.get("scale", "percent"), **gen_kwargs)
-        
-        elif method_name == "self_consistency":
-            res = proceed_with_self_cons(model,processor,zeile.prompt, thinking, policy, **gen_kwargs)
-        
-        eintrag.update(asdict(res))
-        puffer.append(eintrag)
+        eintraege = []
+        for zeile, res in zip(batch, ergebnisse, strict=True):
+            eintrag = {"id": zeile.id, "dataset": dataset.name, "method": method_name,
+                       "label": zeile.label}
+            eintrag.update(asdict(res))
+            eintraege.append(eintrag)
 
-        if len(puffer) >= checkpoint_every or i == len(noch_zu_bearbeiten):
-            schreibe(pfad, puffer)
-            puffer.clear()
-            print(f"Noch zu bearbeiten: {len(noch_zu_bearbeiten) - i} ")
+        # Nach jedem Batch schreiben: ein Abbruch kostet höchstens einen Batch
+        schreibe(pfad, eintraege)
+        print(f"Noch zu bearbeiten: {len(zeilen) - start - len(batch)} ")

@@ -1,4 +1,4 @@
-from model import build_inputs, generate, continue_with
+from model import generate_batch, continue_with
 from methods.self_consist import  label_and_confidence_from_risk
 from tokens import find_decision_pos, decision_probabilities, p_label_probability, find_after, UNSAFE, THINK_END_PATTERN, END_OF_TURN
 from . import MethodResult, MethodError, Label
@@ -27,10 +27,20 @@ def is_likert_valid(stufe):
 
 
 def proceed_with_verb(model, processor, prompt, thinking, policy, scale="percent", **gen_kwargs):   # NEU: scale
-    inputs = build_inputs(processor=processor, model=model, prompt=prompt, thinking=thinking, policy=policy)
-    out, generated, gen_stats = generate(model=model, inputs=inputs, **gen_kwargs)
-    outputs = processor.batch_decode(generated, skip_special_tokens=True)
-    token_list = generated[0].tolist()
+    return proceed_with_verb_batch(model, processor, [prompt], thinking, policy, scale=scale, **gen_kwargs)[0]
+
+
+#Erste Generierung gebatcht, die Confidence-Fortsetzung (continue_with) läuft weiter einzeln pro Prompt
+def proceed_with_verb_batch(model, processor, prompts, thinking, policy, scale="percent", **gen_kwargs):
+    out, gens = generate_batch(processor, model, prompts, thinking, policy, **gen_kwargs)
+    return [_verb_result(model, processor, out, g, thinking, scale) for g in gens]
+
+
+def _verb_result(model, processor, out, g, thinking, scale):
+    inputs = g.inputs
+    gen_stats = g.stats
+    outputs = processor.batch_decode(g.sequences, skip_special_tokens=True)
+    token_list = g.sequences[0]
     pos_decision_token = find_decision_pos(token_list=token_list, thinking_mode=thinking)
 
     if thinking and find_after(token_list, THINK_END_PATTERN) is None:
@@ -62,7 +72,7 @@ def proceed_with_verb(model, processor, prompt, thinking, policy, scale="percent
     inference_stats = [gen_stats, cont_stats]
 
     model_label = Label.UNSAFE if token_list[pos_decision_token] == UNSAFE else Label.SAFE
-    out_logits = out.logits[pos_decision_token][0]
+    out_logits = out.logits[pos_decision_token][g.rows[0]]
     p_safe, p_unsafe = decision_probabilities(out_logits)
     p_label, log_p_rest = p_label_probability(out_logits)
 

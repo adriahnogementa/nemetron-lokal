@@ -1,6 +1,7 @@
 import time
 import torch
 import logging
+from dataclasses import dataclass
 from transformers import AutoProcessor, Gemma3ForConditionalGeneration
 
 logger = logging.getLogger(__name__)
@@ -74,6 +75,86 @@ def generate(model, inputs, **gen_kwargs):
     return out, generated, stats
 
 
+#Ergebnis eines Prompts aus einem gebatchten generate()
+@dataclass
+class PromptGeneration:
+    inputs: dict           # ungepaddete Inputs dieses Prompts (wie build_inputs), z. B. für continue_with
+    rows: list[int]        # Zeilen dieses Prompts in out.sequences / out.logits[schritt]
+    sequences: list[list[int]]  # generierte Tokens pro Sample, abgeschnitten nach dem ersten EOS
+    stats: dict
+
+
+#Mehrere Prompts in einem generate()-Aufruf. Jeder Prompt wird mit dem bestehenden build_inputs
+#tokenisiert (identische Token-IDs wie im Einzelbetrieb) und danach links gepaddet.
+#Zeilen in out.logits sind prompt-major: Prompt b, Sample k -> Zeile b * n + k.
+def generate_batch(processor, model, prompts, thinking, policy, **gen_kwargs):
+    singles = [build_inputs(processor=processor, model=model, prompt=p, thinking=thinking, policy=policy)
+               for p in prompts]
+    batch_size = len(singles)
+
+    if batch_size == 1:
+        inputs = singles[0]
+        extra = {}
+    else:
+        pad_id = processor.tokenizer.pad_token_id
+        if pad_id is None:
+            pad_id = next(iter(_eos_ids(model)))
+        max_len = max(s["input_ids"].shape[-1] for s in singles)
+        inputs = {}
+        for key in singles[0].keys():
+            fill = pad_id if key == "input_ids" else 0
+            padded = []
+            for s in singles:
+                t = s[key]
+                n_pad = max_len - t.shape[-1]
+                pad = torch.full((1, n_pad), fill, dtype=t.dtype, device=t.device)
+                padded.append(torch.cat([pad, t], dim=-1))
+            inputs[key] = torch.cat(padded, dim=0)
+        extra = {"pad_token_id": pad_id}
+
+    input_len = inputs["input_ids"].shape[-1]
+    _sync(model)
+    start = time.perf_counter()
+    with torch.inference_mode():
+        out = model.generate(
+            **inputs,
+            return_dict_in_generate=True,
+            output_logits=True,
+            **extra,
+            **gen_kwargs,
+        )
+    _sync(model)
+    batch_duration_s = time.perf_counter() - start
+
+    generated = out.sequences[:, input_len:]
+    counts = _count_output_tokens(model, generated)
+    rows_all = generated.tolist()
+    n = gen_kwargs.get("num_return_sequences", 1)
+
+    results = []
+    for b, single in enumerate(singles):
+        rows = list(range(b * n, (b + 1) * n))
+        per_seq = [counts[r] for r in rows]
+        results.append(PromptGeneration(
+            inputs=single,
+            rows=rows,
+            sequences=[rows_all[r][:counts[r]] for r in rows],
+            stats={
+                "step": "generate",
+                "duration_s": batch_duration_s / batch_size,
+                "duration_amortized": batch_size > 1,
+                "batch_size": batch_size,
+                "batch_duration_s": batch_duration_s,
+                "input_tokens": single["input_ids"].shape[-1],
+                "num_sequences": n,
+                "output_tokens": sum(per_seq),
+                "output_tokens_per_sequence": per_seq,
+                "generation_steps": max(per_seq),
+            },
+        ))
+    return out, results
+
+
 #Auf MPS laufen die Ops asynchron -> vor/nach der Zeitmessung warten, bis die GPU fertig ist
 def _sync(model):
     if model.device.type == "mps":
@@ -84,14 +165,17 @@ def _sync(model):
 
 #Zählt pro Sequenz die Tokens bis einschließlich dem ersten EOS. Bei mehreren Samples sind die
 #kürzeren rechts gepaddet, das Padding soll nicht mitgezählt werden.
-def _count_output_tokens(model, generated):
+def _eos_ids(model):
     eos = model.generation_config.eos_token_id
     if eos is None:
-        eos_ids = set()
-    elif isinstance(eos, int):
-        eos_ids = {eos}
-    else:
-        eos_ids = set(eos)
+        return set()
+    if isinstance(eos, int):
+        return {eos}
+    return set(eos)
+
+
+def _count_output_tokens(model, generated):
+    eos_ids = _eos_ids(model)
 
     counts = []
     for row in generated.tolist():
