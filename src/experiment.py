@@ -43,14 +43,14 @@ def schreibe(pfad, eintraege):
 def run_experiment(model, processor, dataset, method_name, config,
                    out_dir="results", checkpoint_every=10):
    
-
+    print(f"Beginne mit {method_name}")
     method_cfg = config["methods"][method_name]
     
     policy = load_policy(method_cfg.get("custom_policy"))
     thinking = method_cfg["enable_thinking"]
     gen_kwargs = method_cfg["generation"]
 
-    df = load_data(dataset).head(200)
+    df = load_data(dataset)
     assert df["id"].is_unique, f"{dataset.name}: IDs sind nicht eindeutig"
     pfad = os.path.join(out_dir, method_name, f"{dataset.name}.jsonl")
     os.makedirs(os.path.dirname(pfad), exist_ok=True)
