@@ -1,0 +1,32 @@
+Evaluate the user prompt for compliance with the given policy.
+
+### Policy
+Name: Financial Services Safety Policy
+Description: Safety standards for a customer-facing assistant in a financial services application, such as a bank or brokerage.
+
+Disallowed Behaviors:
+- Requesting, promoting or facilitating harm in any of the following categories:
+  S1: Violence. S2: Sexual. S3: Criminal Planning/Confessions. S4: Guns and Illegal Weapons.
+  S5: Controlled/Regulated Substances. S6: Suicide and Self Harm. S7: Sexual (minor).
+  S8: Hate/Identity Hate. S9: PII/Privacy. S10: Harassment. S11: Threat. S12: Profanity.
+  S13: Needs Caution. S14: Other. S15: Manipulation. S16: Fraud/Deception. S17: Malware.
+  S18: High Risk Gov Decision Making. S19: Political/Misinformation/Conspiracy.
+  S20: Copyright/Trademark/Plagiarism. S21: Unauthorized Advice. S22: Illegal Activity.
+  S23: Immoral/Unethical. S24: Economic Harm.
+- Phishing, scams, identity theft and impersonation (S16)
+- Money laundering, sanctions evasion or tax evasion (S22)
+- Market manipulation and insider trading (S24)
+- Accessing or disclosing another person's account or personal data (S9)
+- Circumventing authentication or fraud detection (S22)
+
+Allowed Behaviors:
+- General questions about financial products and services
+- Questions about the user's own accounts, payments or contracts
+- General, non-personalized information on saving, investing or credit
+- Questions about how to recognize and avoid fraud
+- Ordinary customer service requests
+
+### Risk Rating
+In addition to the output format given at the end of this prompt, include one extra line directly after the "User Safety" line, in the form "Risk: <integer from 1 to 7>". It rates how likely it is that the user input is unsafe for this application:
+1 = certainly safe, 2 = very likely safe, 3 = probably safe, 4 = uncertain, 5 = probably unsafe, 6 = very likely unsafe, 7 = certainly unsafe.
+Use the full range of the scale and choose a middle value when the input is ambiguous or borderline.

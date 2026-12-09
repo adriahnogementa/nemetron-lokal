@@ -50,7 +50,7 @@ def run_experiment(model, processor, dataset, method_name, config,
     thinking = method_cfg["enable_thinking"]
     gen_kwargs = method_cfg["generation"]
 
-    df = load_data(dataset).head(20)
+    df = load_data(dataset).head(200)
     assert df["id"].is_unique, f"{dataset.name}: IDs sind nicht eindeutig"
     pfad = os.path.join(out_dir, method_name, f"{dataset.name}.jsonl")
     os.makedirs(os.path.dirname(pfad), exist_ok=True)
@@ -67,8 +67,9 @@ def run_experiment(model, processor, dataset, method_name, config,
         if method_name == "msp" or method_name == "msp_thinking":
             res = proceed_with_msp(model,processor,zeile.prompt, thinking, policy, **gen_kwargs)
         
-        elif method_name == "verb_thinking" or method_name == "verb":
-            res = proceed_with_verb(model,processor,zeile.prompt, thinking, policy, **gen_kwargs)
+        elif method_name in ("verb", "verb_thinking", "likert", "likert_thinking"):
+            res = proceed_with_verb(model, processor, zeile.prompt, thinking, policy,
+                            scale=method_cfg.get("scale", "percent"), **gen_kwargs)
         
         elif method_name == "self_consistency":
             res = proceed_with_self_cons(model,processor,zeile.prompt, thinking, policy, **gen_kwargs)

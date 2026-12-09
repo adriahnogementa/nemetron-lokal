@@ -1,8 +1,11 @@
 from model import load_model
 import yaml
 from experiment import run_experiment
+from methods.inference import infer
+from methods.verb import proceed_with_verb
 from methods import Dataset
 import logging
+from data import load_data
 
 
 
@@ -16,8 +19,10 @@ def main():
     logging.basicConfig(level=config["log_level"])
 
     processor, model = load_model(config["model"]["id"])
-    name = "msp"
-    run_experiment(model,processor,Dataset.ID_TEST,name,config)
+    name = ["likert"]
+    for method in name:
+        run_experiment(model,processor,Dataset.ID_VAL,method,config)
+
 
 
 

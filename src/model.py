@@ -39,8 +39,10 @@ def build_inputs(processor, model, prompt, thinking, policy):
                 custom_policy=policy
             ).to(model.device)
 
-    logger.debug("Prompt:\n%s", processor.decode(inputs["input_ids"][0]))
-
+    if logger.isEnabledFor(logging.DEBUG):
+        text = processor.batch_decode(inputs["input_ids"], skip_special_tokens=False)[0]
+        logger.debug("KOMPLETTER INPUT (%d Tokens):\n%s\n%s",
+                           inputs["input_ids"].shape[-1], text, "=" * 60)
     return inputs
 
 #Die generierten Inputs werden dem Model zur Inferenz gegeben. Das generated gibt zwei Dimensionen aus -> durchs sampeln

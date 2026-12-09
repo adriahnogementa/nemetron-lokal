@@ -18,6 +18,7 @@ methods:
       do_sample: false
   verb:
     type: verb
+    scale: percent
     custom_policy: ../policies/verbalized.txt
     enable_thinking: false
     generation:
@@ -25,7 +26,24 @@ methods:
       do_sample: false
   verb_thinking:
     type: verb
+    scale: percent
     custom_policy: ../policies/verbalized.txt
+    enable_thinking: true
+    generation:
+      max_new_tokens: 1024
+      do_sample: false
+  likert:
+    type: verb
+    scale: likert
+    custom_policy: ../policies/likert.txt
+    enable_thinking: false
+    generation:
+      max_new_tokens: 100
+      do_sample: false
+  likert_thinking:
+    type: verb
+    scale: likert
+    custom_policy: ../policies/likert.txt
     enable_thinking: true
     generation:
       max_new_tokens: 1024

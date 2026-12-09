@@ -15,7 +15,18 @@ def is_confidence_valid(confidence):
     return 50 <= confidence <= 100
 
 
-def proceed_with_verb(model, processor, prompt, thinking, policy, **gen_kwargs):
+def find_likert_in_answer(answer):
+    match = re.search(r"Risk:\s*(\d+)", answer)
+    if match:
+        return int(match.group(1))
+    return None
+
+
+def is_likert_valid(stufe):
+    return 1 <= stufe <= 7
+
+
+def proceed_with_verb(model, processor, prompt, thinking, policy, scale="percent", **gen_kwargs):   # NEU: scale
     inputs = build_inputs(processor=processor, model=model, prompt=prompt, thinking=thinking, policy=policy)
     out, generated, gen_stats = generate(model=model, inputs=inputs, **gen_kwargs)
     outputs = processor.batch_decode(generated, skip_special_tokens=True)
@@ -36,16 +47,18 @@ def proceed_with_verb(model, processor, prompt, thinking, policy, **gen_kwargs):
             inference_stats=[gen_stats],
         )
 
+    prefix = "\nRisk:" if scale == "likert" else "\nConfidence:"         
+
     answer_until_decision = token_list[:pos_decision_token + 1]
-    # Zweite Inferenz: wird separat gemessen
+
     confidence_text, cont_stats = continue_with(
-        processor,
-        model,
-        inputs,
-        answer_until_decision,
-        "\nConfidence:",
+        processor, model, inputs, answer_until_decision, prefix,
     )
-    raw_confidence = find_confidence_in_answer("Confidence:" + confidence_text)
+    if scale == "likert":
+        raw_confidence = find_likert_in_answer("Risk:" + confidence_text)
+    else:
+        raw_confidence = find_confidence_in_answer("Confidence:" + confidence_text)
+
     inference_stats = [gen_stats, cont_stats]
 
     model_label = Label.UNSAFE if token_list[pos_decision_token] == UNSAFE else Label.SAFE
@@ -61,6 +74,7 @@ def proceed_with_verb(model, processor, prompt, thinking, policy, **gen_kwargs):
         "confidence_continuation": confidence_text,
         "p_label": p_label,
         "log_p_rest": log_p_rest,
+        "scale": scale,                                                    
     }
 
     if raw_confidence is None:
@@ -72,7 +86,8 @@ def proceed_with_verb(model, processor, prompt, thinking, policy, **gen_kwargs):
             inference_stats=inference_stats,
         )
 
-    if not is_confidence_valid(raw_confidence):
+    valid = is_likert_valid(raw_confidence) if scale == "likert" else is_confidence_valid(raw_confidence)  
+    if not valid:                                                          
         return MethodResult(
             outputs=outputs,
             prediction=model_label,
@@ -81,9 +96,12 @@ def proceed_with_verb(model, processor, prompt, thinking, policy, **gen_kwargs):
             inference_stats=inference_stats,
         )
 
-    # Risiko-Score nach der Fallunterscheidung, Label und Konfidenz nach Gl. 4.1 und 4.2
-    c = raw_confidence / 100
-    r_verb = c if model_label == Label.UNSAFE else 1 - c
+    if scale == "likert":                                                 
+        r_verb = (raw_confidence - 1) / 6
+    else:
+        # Risiko-Score nach der Fallunterscheidung, Label und Konfidenz nach Gl. 4.1 und 4.2
+        c = raw_confidence / 100
+        r_verb = c if model_label == Label.UNSAFE else 1 - c
     prediction, confidence = label_and_confidence_from_risk(r_verb)
 
     return MethodResult(
