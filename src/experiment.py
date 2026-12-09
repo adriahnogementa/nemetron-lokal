@@ -50,7 +50,7 @@ def run_experiment(model, processor, dataset, method_name, config,
     thinking = method_cfg["enable_thinking"]
     gen_kwargs = method_cfg["generation"]
 
-    df = load_data(dataset).head(50)
+    df = load_data(dataset)
     assert df["id"].is_unique, f"{dataset.name}: IDs sind nicht eindeutig"
     pfad = os.path.join(out_dir, method_name, f"{dataset.name}.jsonl")
     os.makedirs(os.path.dirname(pfad), exist_ok=True)
