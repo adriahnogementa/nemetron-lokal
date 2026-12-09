@@ -7,7 +7,7 @@ methods:
   msp:
     custom_policy: ../policies/allgemeinerCustomPolicy.txt
     enable_thinking: false
-    batch_size: 8
+    batch_size: 16
     generation:
       max_new_tokens: 100
       do_sample: false
@@ -23,7 +23,7 @@ methods:
     scale: percent
     custom_policy: ../policies/verbalized.txt
     enable_thinking: false
-    batch_size: 8
+    batch_size: 16
     generation:
       max_new_tokens: 100
       do_sample: false
@@ -41,7 +41,7 @@ methods:
     scale: likert
     custom_policy: ../policies/likert.txt
     enable_thinking: false
-    batch_size: 8
+    batch_size: 16
     generation:
       max_new_tokens: 100
       do_sample: false
