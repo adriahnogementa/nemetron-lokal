@@ -19,7 +19,7 @@ def main():
     logging.basicConfig(level=config["log_level"])
 
     processor, model = load_model(config["model"]["id"])
-    name = ["verb","msp", "verb_thinking", "msp_thinking"]
+    name = ["self_consistency"]
     for method in name:
         for dataset in Dataset:
             run_experiment(model,processor,dataset,method,config)
