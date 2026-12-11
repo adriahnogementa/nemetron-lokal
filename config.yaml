@@ -58,6 +58,10 @@ methods:
     type: self_consistency
     custom_policy: ../policies/allgemeinerCustomPolicy.txt
     enable_thinking: true
+    stichprobe:
+      ID_VAL: ../data_in/stichproben/self_consistency_ID_VAL.json
+      OOD_POLY: ../data_in/stichproben/self_consistency_OOD_POLY.json
+      OOD_EXPG: ../data_in/stichproben/self_consistency_OOD_EXPG.json
     generation:
       max_new_tokens: 1024
       do_sample: true

@@ -94,7 +94,18 @@ def run_experiment(model, processor, dataset, method_name, config,
 
     df = load_data(dataset)
     assert df["id"].is_unique, f"{dataset.name}: IDs sind nicht eindeutig"
-    pfad = os.path.join(out_dir, method_name, f"{dataset.name}.jsonl")
+
+    # Optional: nur die IDs einer Stichprobe rechnen (z. B. self_consistency, siehe config.yaml)
+    stichprobe_pfad = method_cfg.get("stichprobe", {}).get(dataset.name)
+    if stichprobe_pfad:
+        with open(stichprobe_pfad, encoding="utf-8") as f:
+            ids = json.load(f)["ids"]
+        fehlend = set(ids) - set(df["id"])
+        assert not fehlend, f"{dataset.name}: {len(fehlend)} IDs der Stichprobe fehlen im Datensatz"
+        df = df[df["id"].isin(ids)]
+        print(f"{dataset.name}: Stichprobe mit {len(df)} Prompts aus {stichprobe_pfad}")
+
+    pfad =os.path.join(out_dir, method_name, f"{dataset.name}.jsonl")
     os.makedirs(os.path.dirname(pfad), exist_ok=True)
 
     bearbeitete_ids = fertige_ids(pfad)
