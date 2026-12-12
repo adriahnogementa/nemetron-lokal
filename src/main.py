@@ -1,11 +1,9 @@
 from model import load_model
 import yaml
 from experiment import run_experiment
-from methods.inference import infer
-from methods.verb import proceed_with_verb
-from methods import Dataset
+from calibration import ts
+from methods import Dataset, Results
 import logging
-from data import load_data
 
 
 
@@ -13,19 +11,22 @@ from data import load_data
 
 
 def main():    
+    dir = "results/verb/ID_VAL.jsonl"
+    T,NLL,df = ts.calibrate("verb",dir)
+    print(f"Temperatur: {T}")
+    print(f"NLL: {NLL}")
+
+def run_exp():
     with open("../config.yaml", encoding="utf-8") as f:
-        config = yaml.safe_load(f)
-
+            config = yaml.safe_load(f)
+    
     logging.basicConfig(level=config["log_level"])
-
+    
     processor, model = load_model(config["model"]["id"])
     name = ["self_consistency"]
     for method in name:
         for dataset in Dataset:
             run_experiment(model,processor,dataset,method,config)
-
-
-
 
     
 
