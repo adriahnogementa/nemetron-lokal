@@ -40,6 +40,12 @@ class Dataset(StrEnum):
                     "policy_source": "policy_source"
                 }
 
+class Results(StrEnum):
+    ID_TEST = "ID_TEST.jsonl"
+    ID_VAL = "ID_VAL.jsonl"
+    OOD_EXPG = "OOD_EXPG.jsonl"
+    OOD_POLY = "OOD_POLY.jsonl"
+
 class MethodError(StrEnum):
     DECISION_NOT_FOUND = "decision_not_found"
     THINK_END_NOT_FOUND = "think_end_not_found"

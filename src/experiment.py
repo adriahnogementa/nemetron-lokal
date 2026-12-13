@@ -1,9 +1,9 @@
 from enum import Enum
 from data import load_data
 from dataclasses import asdict, is_dataclass
-from methods.msp import proceed_with_msp_batch
+from methods.msp import proceed_with_msp_batch, proceed_with_msp_batch_shield
 from methods.self_consist import proceed_with_self_cons
-from methods.verb import proceed_with_verb_batch
+from methods.verb import proceed_with_verb_batch, proceed_with_verb_batch_shield
 import logging
 import os
 import torch
@@ -44,7 +44,6 @@ def schreibe(pfad, eintraege):
         f.flush()
         os.fsync(f.fileno())        
 
-#Verarbeitet einen Batch von Zeilen, gibt die Ergebnisse in derselben Reihenfolge zurück
 def _proceed(model, processor, zeilen, method_name, method_cfg, thinking, policy, gen_kwargs):
     prompts = [z.prompt for z in zeilen]
 
@@ -60,6 +59,17 @@ def _proceed(model, processor, zeilen, method_name, method_cfg, thinking, policy
         return [proceed_with_self_cons(model, processor, p, thinking, policy, **gen_kwargs) for p in prompts]
 
     raise ValueError(f"Unbekannte Methode: {method_name}")
+
+def _proceed_shield(model, processor, zeilen, method_name, method_cfg, policy, gen_kwargs):
+    prompts = [z.prompt for z in zeilen]
+
+    if method_name == "shield_msp" :
+        return proceed_with_msp_batch_shield(model, processor, prompts, policy, **gen_kwargs)
+    
+    else:
+        return proceed_with_verb_batch_shield(model, processor, prompts, policy,
+                                       scale=method_cfg.get("scale", "percent"), **gen_kwargs)
+
 
 
 #Bei OOM: Cache leeren, Batch halbieren, beide Hälften einzeln erneut versuchen
@@ -127,5 +137,42 @@ def run_experiment(model, processor, dataset, method_name, config,
             eintraege.append(eintrag)
 
         # Nach jedem Batch schreiben: ein Abbruch kostet höchstens einen Batch
+        schreibe(pfad, eintraege)
+        print(f"Noch zu bearbeiten: {len(zeilen) - start - len(batch)} ")
+
+
+
+def run_shield(model, processor, dataset, method_name, config,
+                   out_dir="results_shield"):
+    print(f"Beginne mit {method_name}")
+    method_cfg = config["methods"][method_name]
+    policy = load_policy(method_cfg.get("custom_policy"))
+    gen_kwargs = method_cfg["generation"]
+    batch_size = 16
+
+    df = load_data(dataset)
+    assert df["id"].is_unique, f"{dataset.name}: IDs sind nicht eindeutig"
+
+    pfad =os.path.join(out_dir, method_name, f"{dataset.name}.jsonl")
+    os.makedirs(os.path.dirname(pfad), exist_ok=True)
+
+    bearbeitete_ids = fertige_ids(pfad)
+    noch_zu_bearbeiten = df[~df["id"].isin(bearbeitete_ids)]
+
+    print(f"{method_name} / {dataset.name}: {len(bearbeitete_ids)} fertig, {len(noch_zu_bearbeiten)} offen, batch_size {batch_size}")
+
+    zeilen = list(noch_zu_bearbeiten.itertuples(index=False))
+    for start in range(0, len(zeilen), batch_size):
+
+        batch = zeilen[start:start + batch_size]
+        ergebnisse = _proceed_shield(model, processor, batch, method_name, method_cfg, policy, gen_kwargs)
+
+        eintraege = []
+        for zeile, res in zip(batch, ergebnisse, strict=True):
+            eintrag = {"id": zeile.id, "dataset": dataset.name, "method": method_name,
+                       "label": zeile.label}
+            eintrag.update(asdict(res))
+            eintraege.append(eintrag)
+
         schreibe(pfad, eintraege)
         print(f"Noch zu bearbeiten: {len(zeilen) - start - len(batch)} ")

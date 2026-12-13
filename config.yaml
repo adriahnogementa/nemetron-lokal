@@ -1,7 +1,8 @@
 log_level: INFO
 
 model:
-  id: nvidia/Nemotron-3.5-Content-Safety
+  #id: nvidia/Nemotron-3.5-Content-Safety
+  id: mistralai/Shieldstral-1.0-3B   # für shield_msp / shield_verb / shield_likert
 
 methods:
   msp:
@@ -69,3 +70,23 @@ methods:
       top_k: 40
       top_p: 1.0
       num_return_sequences: 10
+
+  # Shieldstral (model.id umstellen). Ohne custom_policy wird INSTRUCT aus model_shield.py verwendet.
+  shield_msp:
+    custom_policy: ../policies/allgemeinShield.txt
+    batch_size: 16
+    generation:
+      max_new_tokens: 1
+      do_sample: false
+  shield_verb:
+    custom_policy: ../policies/allgemeinShieldMitVerbPercent.txt
+    scale: percent
+    batch_size: 16
+    generation:
+      max_new_tokens: 6
+  shield_likert:
+    custom_policy: ../policies/allgemeinShield.txt
+    scale: likert
+    batch_size: 16
+    generation:
+      max_new_tokens: 6

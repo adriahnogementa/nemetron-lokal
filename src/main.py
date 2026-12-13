@@ -1,6 +1,8 @@
 from model import load_model
+from model_shield import load_model as load_shield
+import torch
 import yaml
-from experiment import run_experiment
+from experiment import run_experiment, load_policy, run_shield
 from calibration import ts
 from methods import Dataset, Results
 import logging
@@ -22,16 +24,17 @@ def run_exp():
     
     logging.basicConfig(level=config["log_level"])
     
-    processor, model = load_model(config["model"]["id"])
-    name = ["self_consistency"]
+    processor, model = load_shield(config["model"]["id"])
+   
+    name = ["shield_verb"]
     for method in name:
         for dataset in Dataset:
-            run_experiment(model,processor,dataset,method,config)
+            run_shield(model,processor,dataset,method,config)
 
     
 
 if __name__ == "__main__":
-   main()
+   run_exp()
    
 
 
