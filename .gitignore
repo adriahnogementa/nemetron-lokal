@@ -4,6 +4,7 @@ __pycache__/
 
 # Virtuelle Umgebung
 .venv/
+.venv-shieldstral/
 
 # Daten und Ergebnisse
 data_ood/
