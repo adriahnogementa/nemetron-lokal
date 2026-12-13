@@ -8,6 +8,7 @@ __pycache__/
 
 # Daten und Ergebnisse
 data_ood/
+data_result/
 results/
 eval/notebooks/generated/
 
