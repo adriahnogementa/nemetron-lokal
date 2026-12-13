@@ -11,3 +11,4 @@ nbformat
 deepl
 python-dotenv
 sentence-transformers
+mistral-common
