@@ -1,4 +1,4 @@
-log_level: INFO
+log_level: DEBUG
 
 model:
   #id: nvidia/Nemotron-3.5-Content-Safety
@@ -74,6 +74,12 @@ methods:
   # Shieldstral (model.id umstellen). Ohne custom_policy wird INSTRUCT aus model_shield.py verwendet.
   shield_msp:
     custom_policy: ../policies/allgemeinShield.txt
+    batch_size: 16
+    generation:
+      max_new_tokens: 1
+      do_sample: false
+  shield_msp_pol:
+    custom_policy: ../policies/shieldAsIntendedPolicy.txt
     batch_size: 16
     generation:
       max_new_tokens: 1

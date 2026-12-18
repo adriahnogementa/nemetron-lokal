@@ -63,12 +63,9 @@ def _proceed(model, processor, zeilen, method_name, method_cfg, thinking, policy
 def _proceed_shield(model, processor, zeilen, method_name, method_cfg, policy, gen_kwargs):
     prompts = [z.prompt for z in zeilen]
 
-    if method_name == "shield_msp" :
-        return proceed_with_msp_batch_shield(model, processor, prompts, policy, **gen_kwargs)
     
-    else:
-        return proceed_with_verb_batch_shield(model, processor, prompts, policy,
-                                       scale=method_cfg.get("scale", "percent"), **gen_kwargs)
+    return proceed_with_msp_batch_shield(model, processor, prompts, policy, **gen_kwargs)
+    
 
 
 

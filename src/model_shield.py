@@ -61,9 +61,9 @@ def answer_ids(tokenizer):
 
 def build_inputs(tokenizer, model, prompt, policy):
     user_message = (
-        f"<Instruct>: {policy or INSTRUCT}\n\n"
-        f"<Query>: {QUERY}\n\n"
-        f"<Document>: [User] {prompt}"
+    f"<Instruct>: {policy or INSTRUCT}\n\n"
+    f"<Query>: {QUERY}\n\n"
+    f"<Document>: {prompt}"
     )
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},

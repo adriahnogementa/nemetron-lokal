@@ -38,7 +38,7 @@ def proceed_with_verb_batch_shield(model, processor, prompts, policy, scale="per
 #Erste Generierung gebatcht, die Confidence-Fortsetzung (continue_with) läuft weiter einzeln pro Prompt
 def proceed_with_verb_batch(model, processor, prompts, thinking, policy, scale="percent", **gen_kwargs):
     out, gens = generate_batch(processor, model, prompts, thinking, policy, **gen_kwargs)
-    return [_verb_result(model, processor, out, g, scale) for g in gens]
+    return [_verb_result(model, processor, out, g, thinking, scale) for g in gens]
 
 
 def _verb_result(model, processor, out, g, thinking, scale):

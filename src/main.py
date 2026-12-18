@@ -26,10 +26,10 @@ def run_exp():
     
     processor, model = load_shield(config["model"]["id"])
    
-    name = ["likert", "likert_thinking"]
+    name = ["shield_msp", "shield_msp_pol"]
     for method in name:
         for dataset in Dataset:
-            run_exp(model,processor,dataset,method,config)
+            run_shield(model,processor,dataset,method,config)
 
     
 
