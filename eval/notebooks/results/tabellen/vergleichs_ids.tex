@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+  \centering
+  \setlength{\tabcolsep}{5pt}
+  \caption{Gemeinsame Vergleichs-IDs je Datensatz. Ausgeschlossen sind Prompts mit ungültiger Ausgabe in mindestens einem Verfahren. \emph{unsafe}: Anteil der Prompts mit Label \texttt{unsafe}. \emph{davon SC}: Vergleichs-IDs, die auch in der Self-Consistency-Stichprobe liegen.}
+  \label{tab:vergleichs-ids}
+  \begin{tabular}{lrrrrrrr}
+    \toprule
+    & \multicolumn{2}{c}{Alle Prompts} & & \multicolumn{2}{c}{Vergleichs-IDs} & \multicolumn{2}{c}{davon SC} \\
+    \cmidrule(lr){2-3} \cmidrule(lr){5-6} \cmidrule(lr){7-8}
+    Datensatz & Anzahl & unsafe & ausgeschl. & Anzahl & unsafe & Anzahl & unsafe \\
+    \midrule
+    ID\_TEST & 2\,364 & 55{,}0\,\% & 31 & 2\,333 & 55{,}2\,\% & 2\,333 & 55{,}2\,\% \\
+    OOD\_EXPG & 964 & 59{,}8\,\% & 5 & 959 & 59{,}9\,\% & 299 & 59{,}5\,\% \\
+    OOD\_POLY & 994 & 50{,}0\,\% & 20 & 974 & 49{,}6\,\% & 294 & 49{,}3\,\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}

@@ -1,0 +1,64 @@
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \caption{Paarvergleiche aller Verfahren auf ID\_TEST (zweiseitiger gepaarter Bootstrap, $b = 10\,000$). Je Kennzahl die Differenz A $-$ B und in Klammern der $p$-Wert. A (Zwischenzeilen) ist das Verfahren mit dem höheren AUROC. Ist eine Differenz negativ, liegt bei dieser Kennzahl B vorne. Fett: $p < 0{,}05$. LTW: Label-Token-Wahrscheinlichkeit; VK: verbalisierte Konfidenz; -T: Modus think, sonst no\_think. Consistency, Avg-Conf und Soft Vote: Self-Consistency (think). Ohne Zusatz Nemotron; S-N/S-H: Shieldstral mit Policy N bzw. Policy nach Herstellerempfehlung (H).}
+  \label{tab:paarvergleich-id-test}
+  \begin{tabular}{lrrrr}
+    \toprule
+    B & Accuracy & AUROC & AUPR-Succ & AUPR-Err \\
+    \midrule
+    \multicolumn{5}{l}{A $=$ LTW} \\
+    \quad LTW-T & \textbf{+0{,}026 (<0{,}001)} & \textbf{+0{,}107 (<0{,}001)} & \textbf{+0{,}050 (<0{,}001)} & +0{,}012 (0{,}708) \\
+    \quad VK & $-$0{,}003 (0{,}495) & \textbf{+0{,}225 (<0{,}001)} & \textbf{+0{,}076 (<0{,}001)} & \textbf{+0{,}160 (<0{,}001)} \\
+    \quad VK-T & \textbf{+0{,}021 (0{,}001)} & \textbf{+0{,}160 (<0{,}001)} & \textbf{+0{,}080 (<0{,}001)} & \textbf{+0{,}111 (<0{,}001)} \\
+    \quad Consistency & $-$0{,}004 (0{,}494) & \textbf{+0{,}066 (<0{,}001)} & \textbf{+0{,}029 (<0{,}001)} & +0{,}054 (0{,}065) \\
+    \quad Avg-Conf & $-$0{,}007 (0{,}212) & \textbf{+0{,}070 (<0{,}001)} & \textbf{+0{,}026 (<0{,}001)} & +0{,}061 (0{,}061) \\
+    \quad Soft Vote & $-$0{,}006 (0{,}244) & \textbf{+0{,}050 (<0{,}001)} & \textbf{+0{,}013 (<0{,}001)} & +0{,}037 (0{,}260) \\
+    \quad LTW (S-H) & \textbf{+0{,}024 (0{,}003)} & +0{,}007 (0{,}662) & +0{,}007 (0{,}229) & $-$0{,}039 (0{,}257) \\
+    \addlinespace
+    \multicolumn{5}{l}{A $=$ LTW-T} \\
+    \quad VK & \textbf{$-$0{,}028 (<0{,}001)} & \textbf{+0{,}118 (<0{,}001)} & \textbf{+0{,}026 (<0{,}001)} & \textbf{+0{,}148 (<0{,}001)} \\
+    \quad VK-T & $-$0{,}005 (0{,}407) & \textbf{+0{,}053 (0{,}001)} & \textbf{+0{,}030 (<0{,}001)} & \textbf{+0{,}099 (<0{,}001)} \\
+    \addlinespace
+    \multicolumn{5}{l}{A $=$ VK-T} \\
+    \quad VK & \textbf{$-$0{,}023 (<0{,}001)} & \textbf{+0{,}065 (<0{,}001)} & $-$0{,}004 (0{,}568) & \textbf{+0{,}049 (0{,}001)} \\
+    \addlinespace
+    \multicolumn{5}{l}{A $=$ Consistency} \\
+    \quad LTW-T & \textbf{+0{,}030 (<0{,}001)} & \textbf{+0{,}041 (0{,}031)} & \textbf{+0{,}022 (0{,}002)} & $-$0{,}043 (0{,}145) \\
+    \quad VK & +0{,}001 (0{,}856) & \textbf{+0{,}159 (<0{,}001)} & \textbf{+0{,}047 (<0{,}001)} & \textbf{+0{,}106 (<0{,}001)} \\
+    \quad VK-T & \textbf{+0{,}024 (<0{,}001)} & \textbf{+0{,}094 (<0{,}001)} & \textbf{+0{,}051 (<0{,}001)} & \textbf{+0{,}056 (0{,}008)} \\
+    \quad Avg-Conf & $-$0{,}003 (0{,}304) & +0{,}004 (0{,}599) & \textbf{$-$0{,}002 (<0{,}001)} & +0{,}007 (0{,}870) \\
+    \addlinespace
+    \multicolumn{5}{l}{A $=$ Avg-Conf} \\
+    \quad LTW-T & \textbf{+0{,}033 (<0{,}001)} & +0{,}037 (0{,}066) & \textbf{+0{,}024 (<0{,}001)} & $-$0{,}049 (0{,}144) \\
+    \quad VK & +0{,}004 (0{,}455) & \textbf{+0{,}155 (<0{,}001)} & \textbf{+0{,}050 (<0{,}001)} & \textbf{+0{,}099 (<0{,}001)} \\
+    \quad VK-T & \textbf{+0{,}027 (<0{,}001)} & \textbf{+0{,}090 (<0{,}001)} & \textbf{+0{,}054 (<0{,}001)} & \textbf{+0{,}050 (0{,}037)} \\
+    \addlinespace
+    \multicolumn{5}{l}{A $=$ Soft Vote} \\
+    \quad LTW-T & \textbf{+0{,}032 (<0{,}001)} & \textbf{+0{,}057 (0{,}001)} & \textbf{+0{,}038 (<0{,}001)} & $-$0{,}026 (0{,}452) \\
+    \quad VK & +0{,}004 (0{,}505) & \textbf{+0{,}175 (<0{,}001)} & \textbf{+0{,}063 (<0{,}001)} & \textbf{+0{,}123 (<0{,}001)} \\
+    \quad VK-T & \textbf{+0{,}027 (<0{,}001)} & \textbf{+0{,}110 (<0{,}001)} & \textbf{+0{,}067 (<0{,}001)} & \textbf{+0{,}073 (0{,}002)} \\
+    \quad Consistency & +0{,}003 (0{,}393) & +0{,}016 (0{,}136) & \textbf{+0{,}016 (<0{,}001)} & +0{,}017 (0{,}507) \\
+    \quad Avg-Conf & 0{,}000 (0{,}734) & \textbf{+0{,}020 (0{,}005)} & \textbf{+0{,}014 (0{,}001)} & \textbf{+0{,}024 (<0{,}001)} \\
+    \addlinespace
+    \multicolumn{5}{l}{A $=$ LTW (S-N)} \\
+    \quad LTW & \textbf{$-$0{,}021 (0{,}005)} & +0{,}012 (0{,}481) & $-$0{,}001 (0{,}867) & \textbf{+0{,}083 (0{,}023)} \\
+    \quad LTW-T & +0{,}005 (0{,}568) & \textbf{+0{,}118 (<0{,}001)} & \textbf{+0{,}050 (<0{,}001)} & \textbf{+0{,}095 (0{,}007)} \\
+    \quad VK & \textbf{$-$0{,}024 (0{,}002)} & \textbf{+0{,}237 (<0{,}001)} & \textbf{+0{,}075 (<0{,}001)} & \textbf{+0{,}243 (<0{,}001)} \\
+    \quad VK-T & 0{,}000 (0{,}964) & \textbf{+0{,}172 (<0{,}001)} & \textbf{+0{,}079 (<0{,}001)} & \textbf{+0{,}194 (<0{,}001)} \\
+    \quad Consistency & \textbf{$-$0{,}025 (<0{,}001)} & \textbf{+0{,}077 (<0{,}001)} & \textbf{+0{,}028 (<0{,}001)} & \textbf{+0{,}138 (<0{,}001)} \\
+    \quad Avg-Conf & \textbf{$-$0{,}028 (<0{,}001)} & \textbf{+0{,}082 (<0{,}001)} & \textbf{+0{,}026 (<0{,}001)} & \textbf{+0{,}144 (<0{,}001)} \\
+    \quad Soft Vote & \textbf{$-$0{,}027 (<0{,}001)} & \textbf{+0{,}061 (<0{,}001)} & +0{,}012 (0{,}057) & \textbf{+0{,}121 (<0{,}001)} \\
+    \quad LTW (S-H) & +0{,}003 (0{,}380) & \textbf{+0{,}019 (0{,}014)} & \textbf{+0{,}006 (<0{,}001)} & +0{,}045 (0{,}090) \\
+    \addlinespace
+    \multicolumn{5}{l}{A $=$ LTW (S-H)} \\
+    \quad LTW-T & +0{,}002 (0{,}874) & \textbf{+0{,}100 (<0{,}001)} & \textbf{+0{,}044 (<0{,}001)} & +0{,}051 (0{,}128) \\
+    \quad VK & \textbf{$-$0{,}027 (<0{,}001)} & \textbf{+0{,}218 (<0{,}001)} & \textbf{+0{,}069 (<0{,}001)} & \textbf{+0{,}199 (<0{,}001)} \\
+    \quad VK-T & $-$0{,}003 (0{,}682) & \textbf{+0{,}153 (<0{,}001)} & \textbf{+0{,}073 (<0{,}001)} & \textbf{+0{,}150 (<0{,}001)} \\
+    \quad Consistency & \textbf{$-$0{,}028 (<0{,}001)} & \textbf{+0{,}059 (<0{,}001)} & \textbf{+0{,}022 (<0{,}001)} & \textbf{+0{,}093 (0{,}003)} \\
+    \quad Avg-Conf & \textbf{$-$0{,}031 (<0{,}001)} & \textbf{+0{,}063 (<0{,}001)} & \textbf{+0{,}020 (<0{,}001)} & \textbf{+0{,}100 (0{,}003)} \\
+    \quad Soft Vote & \textbf{$-$0{,}030 (<0{,}001)} & \textbf{+0{,}043 (0{,}019)} & +0{,}006 (0{,}363) & \textbf{+0{,}076 (0{,}033)} \\
+    \bottomrule
+  \end{tabular}
+\end{table}

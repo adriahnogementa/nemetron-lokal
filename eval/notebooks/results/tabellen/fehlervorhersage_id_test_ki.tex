@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Kennzahlen aus Tabelle~\ref{tab:fehlervorhersage-id-test} mit 95-\%-Konfidenzintervallen (Perzentil-Bootstrap über die Prompts, $b = 10\,000$). LTW: Label-Token-Wahrscheinlichkeit; VK: verbalisierte Konfidenz; -T: Modus think, sonst no\_think; N: Policy N; H: Policy nach Herstellerempfehlung.}
+  \label{tab:fehlervorhersage-id-test-ki}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lcccc}
+    \toprule
+    Verfahren & Accuracy & AUROC & AUPR-Succ & AUPR-Err \\
+    \midrule
+    \multicolumn{5}{l}{\textit{Nemotron}} \\
+    \quad LTW & 0{,}853 [0{,}839;\,0{,}868] & 0{,}759 [0{,}731;\,0{,}786] & 0{,}940 [0{,}928;\,0{,}951] & 0{,}339 [0{,}297;\,0{,}390] \\
+    \quad LTW-T & 0{,}828 [0{,}812;\,0{,}843] & 0{,}652 [0{,}622;\,0{,}682] & 0{,}890 [0{,}873;\,0{,}905] & 0{,}327 [0{,}285;\,0{,}375] \\
+    \quad VK & 0{,}856 [0{,}842;\,0{,}870] & 0{,}534 [0{,}503;\,0{,}565] & 0{,}864 [0{,}848;\,0{,}880] & 0{,}179 [0{,}155;\,0{,}210] \\
+    \quad VK-T & 0{,}833 [0{,}817;\,0{,}848] & 0{,}599 [0{,}567;\,0{,}631] & 0{,}860 [0{,}843;\,0{,}876] & 0{,}228 [0{,}202;\,0{,}258] \\
+    \addlinespace
+    \multicolumn{5}{l}{\textit{Nemotron, Self-Consistency (Think)}} \\
+    \quad Consistency & 0{,}857 [0{,}843;\,0{,}871] & 0{,}693 [0{,}663;\,0{,}724] & 0{,}911 [0{,}898;\,0{,}924] & 0{,}285 [0{,}245;\,0{,}330] \\
+    \quad Avg-Conf & 0{,}860 [0{,}846;\,0{,}874] & 0{,}689 [0{,}658;\,0{,}720] & 0{,}914 [0{,}900;\,0{,}926] & 0{,}278 [0{,}237;\,0{,}329] \\
+    \quad Soft Vote & 0{,}860 [0{,}846;\,0{,}874] & 0{,}709 [0{,}677;\,0{,}741] & 0{,}927 [0{,}913;\,0{,}940] & 0{,}302 [0{,}260;\,0{,}354] \\
+    \addlinespace
+    \multicolumn{5}{l}{\textit{Shieldstral}} \\
+    \quad LTW (N) & 0{,}832 [0{,}817;\,0{,}848] & 0{,}771 [0{,}746;\,0{,}795] & 0{,}939 [0{,}929;\,0{,}949] & 0{,}422 [0{,}375;\,0{,}475] \\
+    \quad LTW (H) & 0{,}829 [0{,}814;\,0{,}845] & 0{,}752 [0{,}728;\,0{,}776] & 0{,}933 [0{,}922;\,0{,}944] & 0{,}378 [0{,}334;\,0{,}426] \\
+    \bottomrule
+  \end{tabular}
+\end{table}

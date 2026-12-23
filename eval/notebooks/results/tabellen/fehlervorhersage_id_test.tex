@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Fehlervorhersage durch die Konfidenz $C(x)$ auf ID\_TEST ($n = 2\,333$ Vergleichs-Prompts). AUROC und AUPR-Succ mit $C(x)$ als Score für eine richtige Vorhersage, AUPR-Err mit $1 - C(x)$ als Score für einen Fehler. Acc.: Accuracy der Vorhersagen, Fehlerrate $= 1 -$ Acc. Sie stehen neben der jeweiligen AUPR, weil ein zufälliger Score bei AUPR-Succ etwa die Accuracy und bei AUPR-Err etwa die Fehlerrate erreicht (Basis); bei AUROC liegt die Basis bei 0{,}5. 95-\%-Konfidenzintervalle in Tabelle~\ref{tab:fehlervorhersage-id-test-ki}. LTW: Label-Token-Wahrscheinlichkeit; VK: verbalisierte Konfidenz; -T: Modus think, sonst no\_think; N: Policy N; H: Policy nach Herstellerempfehlung.}
+  \label{tab:fehlervorhersage-id-test}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    & & \multicolumn{2}{c}{AUPR-Succ} & \multicolumn{2}{c}{AUPR-Err} \\
+    \cmidrule(lr){3-4} \cmidrule(lr){5-6}
+    Verfahren & AUROC & Wert & Acc. & Wert & Fehlerrate \\
+    \midrule
+    \multicolumn{6}{l}{\textit{Nemotron}} \\
+    \quad LTW & 0{,}759 & 0{,}940 & 0{,}853 & 0{,}339 & 0{,}147 \\
+    \quad LTW-T & 0{,}652 & 0{,}890 & 0{,}828 & 0{,}327 & 0{,}172 \\
+    \quad VK & 0{,}534 & 0{,}864 & 0{,}856 & 0{,}179 & 0{,}144 \\
+    \quad VK-T & 0{,}599 & 0{,}860 & 0{,}833 & 0{,}228 & 0{,}167 \\
+    \addlinespace
+    \multicolumn{6}{l}{\textit{Nemotron, Self-Consistency (Think)}} \\
+    \quad Consistency & 0{,}693 & 0{,}911 & 0{,}857 & 0{,}285 & 0{,}143 \\
+    \quad Avg-Conf & 0{,}689 & 0{,}914 & 0{,}860 & 0{,}278 & 0{,}140 \\
+    \quad Soft Vote & 0{,}709 & 0{,}927 & 0{,}860 & 0{,}302 & 0{,}140 \\
+    \addlinespace
+    \multicolumn{6}{l}{\textit{Shieldstral}} \\
+    \quad LTW (N) & 0{,}771 & 0{,}939 & 0{,}832 & 0{,}422 & 0{,}168 \\
+    \quad LTW (H) & 0{,}752 & 0{,}933 & 0{,}829 & 0{,}378 & 0{,}171 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

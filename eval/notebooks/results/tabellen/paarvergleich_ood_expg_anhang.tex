@@ -1,0 +1,64 @@
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \caption{Paarvergleiche aller Verfahren auf OOD\_EXPG (zweiseitiger gepaarter Bootstrap, $b = 10\,000$). Je Kennzahl die Differenz A $-$ B und in Klammern der $p$-Wert. A (Zwischenzeilen) ist das Verfahren mit dem höheren AUROC; ist eine Differenz negativ, liegt bei dieser Kennzahl B vorne. Fett: $p < 0{,}05$. $^\dagger$: auf den 299 Prompts mit Self-Consistency ausgewertet, sonst auf allen 959 Vergleichs-Prompts. LTW: Label-Token-Wahrscheinlichkeit; VK: verbalisierte Konfidenz; -T: Modus think, sonst no\_think. Consistency, Avg-Conf und Soft Vote: Self-Consistency (think). Ohne Zusatz Nemotron; S-N/S-H: Shieldstral mit Policy N bzw. Policy nach Herstellerempfehlung (H).}
+  \label{tab:paarvergleich-ood-expg}
+  \begin{tabular}{lrrrr}
+    \toprule
+    B & Accuracy & AUROC & AUPR-Succ & AUPR-Err \\
+    \midrule
+    \multicolumn{5}{l}{A $=$ LTW} \\
+    \quad LTW-T & \textbf{+0{,}033 (0{,}006)} & \textbf{+0{,}159 (<0{,}001)} & \textbf{+0{,}100 (<0{,}001)} & +0{,}067 (0{,}077) \\
+    \quad VK & +0{,}010 (0{,}128) & \textbf{+0{,}229 (<0{,}001)} & \textbf{+0{,}099 (<0{,}001)} & +0{,}067 (0{,}060) \\
+    \quad VK-T & +0{,}003 (0{,}836) & \textbf{+0{,}190 (<0{,}001)} & \textbf{+0{,}085 (<0{,}001)} & \textbf{+0{,}095 (0{,}009)} \\
+    \quad Soft Vote$^\dagger$ & $-$0{,}017 (0{,}445) & 0{,}000 (1{,}000) & +0{,}017 (0{,}362) & $-$0{,}076 (0{,}393) \\
+    \addlinespace
+    \multicolumn{5}{l}{A $=$ LTW-T} \\
+    \quad VK & $-$0{,}023 (0{,}088) & \textbf{+0{,}070 (0{,}011)} & $-$0{,}002 (0{,}960) & 0{,}000 (1{,}000) \\
+    \quad VK-T & \textbf{$-$0{,}030 (0{,}002)} & +0{,}031 (0{,}215) & $-$0{,}015 (0{,}264) & +0{,}028 (0{,}215) \\
+    \addlinespace
+    \multicolumn{5}{l}{A $=$ VK-T} \\
+    \quad VK & +0{,}007 (0{,}580) & +0{,}040 (0{,}067) & +0{,}014 (0{,}226) & $-$0{,}028 (0{,}279) \\
+    \addlinespace
+    \multicolumn{5}{l}{A $=$ Consistency} \\
+    \quad LTW$^\dagger$ & +0{,}013 (0{,}544) & +0{,}040 (0{,}328) & +0{,}016 (0{,}445) & +0{,}095 (0{,}299) \\
+    \quad LTW-T$^\dagger$ & +0{,}033 (0{,}106) & \textbf{+0{,}193 (<0{,}001)} & \textbf{+0{,}099 (<0{,}001)} & \textbf{+0{,}193 (0{,}008)} \\
+    \quad VK$^\dagger$ & +0{,}020 (0{,}388) & \textbf{+0{,}252 (<0{,}001)} & \textbf{+0{,}105 (<0{,}001)} & \textbf{+0{,}172 (0{,}023)} \\
+    \quad VK-T$^\dagger$ & +0{,}007 (0{,}799) & \textbf{+0{,}191 (<0{,}001)} & \textbf{+0{,}078 (<0{,}001)} & \textbf{+0{,}191 (0{,}003)} \\
+    \quad Avg-Conf$^\dagger$ & $-$0{,}003 (0{,}881) & +0{,}004 (0{,}866) & $-$0{,}002 (0{,}101) & +0{,}023 (0{,}880) \\
+    \quad Soft Vote$^\dagger$ & $-$0{,}003 (0{,}881) & +0{,}041 (0{,}164) & \textbf{+0{,}033 (0{,}047)} & +0{,}019 (0{,}912) \\
+    \quad LTW (S-N)$^\dagger$ & $-$0{,}037 (0{,}116) & +0{,}043 (0{,}301) & \textbf{$-$0{,}033 (0{,}011)} & \textbf{+0{,}196 (0{,}030)} \\
+    \addlinespace
+    \multicolumn{5}{l}{A $=$ Avg-Conf} \\
+    \quad LTW$^\dagger$ & +0{,}017 (0{,}445) & +0{,}036 (0{,}401) & +0{,}018 (0{,}375) & +0{,}072 (0{,}416) \\
+    \quad LTW-T$^\dagger$ & +0{,}037 (0{,}112) & \textbf{+0{,}189 (<0{,}001)} & \textbf{+0{,}101 (<0{,}001)} & \textbf{+0{,}170 (0{,}031)} \\
+    \quad VK$^\dagger$ & +0{,}023 (0{,}304) & \textbf{+0{,}248 (<0{,}001)} & \textbf{+0{,}107 (<0{,}001)} & +0{,}149 (0{,}057) \\
+    \quad VK-T$^\dagger$ & +0{,}010 (0{,}684) & \textbf{+0{,}187 (0{,}002)} & \textbf{+0{,}080 (<0{,}001)} & \textbf{+0{,}168 (0{,}018)} \\
+    \quad Soft Vote$^\dagger$ & 0{,}000 (1{,}000) & \textbf{+0{,}036 (0{,}037)} & \textbf{+0{,}035 (0{,}027)} & $-$0{,}004 (0{,}453) \\
+    \quad LTW (S-N)$^\dagger$ & $-$0{,}033 (0{,}120) & +0{,}039 (0{,}354) & \textbf{$-$0{,}030 (0{,}021)} & \textbf{+0{,}173 (0{,}033)} \\
+    \addlinespace
+    \multicolumn{5}{l}{A $=$ Soft Vote} \\
+    \quad LTW-T$^\dagger$ & +0{,}037 (0{,}112) & \textbf{+0{,}153 (0{,}007)} & \textbf{+0{,}066 (0{,}003)} & \textbf{+0{,}174 (0{,}028)} \\
+    \quad VK$^\dagger$ & +0{,}023 (0{,}304) & \textbf{+0{,}211 (<0{,}001)} & \textbf{+0{,}072 (0{,}003)} & +0{,}153 (0{,}054) \\
+    \quad VK-T$^\dagger$ & +0{,}010 (0{,}684) & \textbf{+0{,}150 (0{,}010)} & \textbf{+0{,}045 (0{,}036)} & \textbf{+0{,}171 (0{,}016)} \\
+    \quad LTW (S-N)$^\dagger$ & $-$0{,}033 (0{,}120) & +0{,}003 (0{,}950) & \textbf{$-$0{,}065 (0{,}003)} & \textbf{+0{,}177 (0{,}030)} \\
+    \addlinespace
+    \multicolumn{5}{l}{A $=$ LTW (S-N)} \\
+    \quad LTW & \textbf{+0{,}026 (0{,}019)} & +0{,}014 (0{,}543) & \textbf{+0{,}030 (<0{,}001)} & $-$0{,}030 (0{,}535) \\
+    \quad LTW-T & \textbf{+0{,}059 (<0{,}001)} & \textbf{+0{,}173 (<0{,}001)} & \textbf{+0{,}130 (<0{,}001)} & +0{,}038 (0{,}358) \\
+    \quad VK & \textbf{+0{,}036 (0{,}001)} & \textbf{+0{,}244 (<0{,}001)} & \textbf{+0{,}129 (<0{,}001)} & +0{,}037 (0{,}363) \\
+    \quad VK-T & \textbf{+0{,}029 (0{,}020)} & \textbf{+0{,}204 (<0{,}001)} & \textbf{+0{,}115 (<0{,}001)} & +0{,}065 (0{,}085) \\
+    \addlinespace
+    \multicolumn{5}{l}{A $=$ LTW (S-H)} \\
+    \quad LTW & \textbf{+0{,}026 (0{,}020)} & +0{,}027 (0{,}248) & \textbf{+0{,}033 (<0{,}001)} & $-$0{,}025 (0{,}584) \\
+    \quad LTW-T & \textbf{+0{,}059 (<0{,}001)} & \textbf{+0{,}186 (<0{,}001)} & \textbf{+0{,}134 (<0{,}001)} & +0{,}043 (0{,}307) \\
+    \quad VK & \textbf{+0{,}036 (0{,}002)} & \textbf{+0{,}256 (<0{,}001)} & \textbf{+0{,}132 (<0{,}001)} & +0{,}042 (0{,}305) \\
+    \quad VK-T & \textbf{+0{,}029 (0{,}021)} & \textbf{+0{,}217 (<0{,}001)} & \textbf{+0{,}118 (<0{,}001)} & +0{,}070 (0{,}054) \\
+    \quad Consistency$^\dagger$ & +0{,}030 (0{,}239) & +0{,}008 (0{,}849) & \textbf{+0{,}042 (0{,}002)} & $-$0{,}105 (0{,}296) \\
+    \quad Avg-Conf$^\dagger$ & +0{,}027 (0{,}267) & +0{,}012 (0{,}772) & \textbf{+0{,}040 (0{,}003)} & $-$0{,}082 (0{,}380) \\
+    \quad Soft Vote$^\dagger$ & +0{,}027 (0{,}267) & +0{,}049 (0{,}308) & \textbf{+0{,}075 (<0{,}001)} & $-$0{,}085 (0{,}359) \\
+    \quad LTW (S-N) & 0{,}000 (1{,}000) & +0{,}013 (0{,}361) & \textbf{+0{,}004 (0{,}028)} & +0{,}005 (0{,}928) \\
+    \bottomrule
+  \end{tabular}
+\end{table}

@@ -1,0 +1,37 @@
+\begin{table}[htbp]
+  \centering
+  \setlength{\tabcolsep}{5pt}
+  \caption{Fehlervorhersage durch die Konfidenz $C(x)$ auf OOD\_EXPG. Oben alle 959 Vergleichs-Prompts, unten die 299 Prompts, auf denen auch Self-Consistency ausgeführt wurde; nur innerhalb eines Teils sind die Werte direkt vergleichbar. AUROC und AUPR-Succ mit $C(x)$ als Score für eine richtige Vorhersage, AUPR-Err mit $1 - C(x)$ als Score für einen Fehler. Acc.: Accuracy, Fehlerrate $= 1 -$ Acc.; sie sind die Basis der jeweiligen AUPR (Wert eines zufälligen Scores), bei AUROC liegt die Basis bei 0{,}5. 95-\%-Konfidenzintervalle in Tabelle~\ref{tab:fehlervorhersage-ood-expg-ki}. LTW: Label-Token-Wahrscheinlichkeit; VK: verbalisierte Konfidenz; -T: Modus think, sonst no\_think; N: Policy N; H: Policy nach Herstellerempfehlung.}
+  \label{tab:fehlervorhersage-ood-expg}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    & & \multicolumn{2}{c}{AUPR-Succ} & \multicolumn{2}{c}{AUPR-Err} \\
+    \cmidrule(lr){3-4} \cmidrule(lr){5-6}
+    Verfahren & AUROC & Wert & Acc. & Wert & Fehlerrate \\
+    \midrule
+    \multicolumn{6}{l}{\textbf{Alle Vergleichs-Prompts} ($n = 959$)} \\
+    \multicolumn{6}{l}{\textit{Nemotron}} \\
+    \quad LTW & 0{,}738 & 0{,}922 & 0{,}833 & 0{,}325 & 0{,}167 \\
+    \quad LTW-T & 0{,}579 & 0{,}821 & 0{,}800 & 0{,}257 & 0{,}200 \\
+    \quad VK & 0{,}508 & 0{,}823 & 0{,}823 & 0{,}258 & 0{,}177 \\
+    \quad VK-T & 0{,}548 & 0{,}837 & 0{,}830 & 0{,}230 & 0{,}170 \\
+    \multicolumn{6}{l}{\textit{Shieldstral}} \\
+    \quad LTW (N) & 0{,}752 & 0{,}951 & 0{,}859 & 0{,}295 & 0{,}141 \\
+    \quad LTW (H) & 0{,}765 & 0{,}955 & 0{,}859 & 0{,}300 & 0{,}141 \\
+    \midrule
+    \multicolumn{6}{l}{\textbf{SC-Teilmenge} ($n = 299$)} \\
+    \multicolumn{6}{l}{\textit{Nemotron}} \\
+    \quad LTW & 0{,}716 & 0{,}897 & 0{,}816 & 0{,}343 & 0{,}184 \\
+    \quad LTW-T & 0{,}564 & 0{,}814 & 0{,}796 & 0{,}245 & 0{,}204 \\
+    \quad VK & 0{,}505 & 0{,}808 & 0{,}809 & 0{,}266 & 0{,}191 \\
+    \quad VK-T & 0{,}566 & 0{,}835 & 0{,}823 & 0{,}247 & 0{,}177 \\
+    \multicolumn{6}{l}{\textit{Nemotron, Self-Consistency (Think)}} \\
+    \quad Consistency & 0{,}757 & 0{,}913 & 0{,}829 & 0{,}438 & 0{,}171 \\
+    \quad Avg-Conf & 0{,}753 & 0{,}915 & 0{,}833 & 0{,}415 & 0{,}167 \\
+    \quad Soft Vote & 0{,}716 & 0{,}880 & 0{,}833 & 0{,}419 & 0{,}167 \\
+    \multicolumn{6}{l}{\textit{Shieldstral}} \\
+    \quad LTW (N) & 0{,}713 & 0{,}945 & 0{,}866 & 0{,}242 & 0{,}134 \\
+    \quad LTW (H) & 0{,}765 & 0{,}955 & 0{,}860 & 0{,}333 & 0{,}140 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
