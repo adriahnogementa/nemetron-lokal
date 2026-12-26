@@ -12,8 +12,8 @@ def calibrate(method, dataset, T=None, aggregation = None):
 
     df = df[df["error"].isna()].copy()
 
-    if method in ["msp", "msp_thinking"]:
-        df["logit"] = df["metadata.z"]       
+    if method != "self_consistency" and "metadata.z" in df:   # Label-Token (Nemotron und Shieldstral): Logit direkt
+        df["logit"] = df["metadata.z"]
     elif method == "self_consistency":
         p = np.clip(df[f"metadata.aggregations.{aggregation}.risk"],EPS, 1 - EPS)
         df["logit"] = np.log(p / (1 - p))

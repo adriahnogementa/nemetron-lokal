@@ -1,0 +1,38 @@
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \caption{Kalibrierung auf OOD\_EXPG (Oben alle 959 Vergleichs-Prompts, unten die 299 Prompts, auf denen auch Self-Consistency ausgeführt wurde; nur innerhalb eines Teils sind die Werte direkt vergleichbar). Roh: ohne Kalibrierung; BC: Batch Calibration; TS: Temperature Scaling, Parameter jeweils auf ID\_VAL bestimmt. ECE mit 10 Bins auf $[0{,}5;\,1]$. Fett: signifikant besser, kursiv: signifikant schlechter als roh (gepaarter Bootstrap, $b = 10\,000$, $p < 0{,}05$). TS ändert die Accuracy nicht. 95-\%-Konfidenzintervalle in Tabelle~\ref{tab:kalibrierung-ood-expg-ki}. LTW: Label-Token-Wahrscheinlichkeit; VK: verbalisierte Konfidenz; -T: Modus think, sonst no\_think; Consistency, Avg-Conf, Soft Vote: Self-Consistency (think); N: Policy N; H: Policy nach Herstellerempfehlung.}
+  \label{tab:kalibrierung-ood-expg}
+  \begin{tabular}{lrrrrrrrrrrr}
+    \toprule
+    & \multicolumn{3}{c}{ECE} & \multicolumn{3}{c}{Brier} & \multicolumn{3}{c}{NLL} & \multicolumn{2}{c}{Accuracy} \\
+    \cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10} \cmidrule(lr){11-12}
+    Verfahren & roh & BC & TS & roh & BC & TS & roh & BC & TS & roh & BC \\
+    \midrule
+    \multicolumn{12}{l}{\textbf{Alle Vergleichs-Prompts} ($n = 959$)} \\
+    \multicolumn{12}{l}{\textit{Nemotron}} \\
+    \quad LTW & 0{,}121 & 0{,}126 & \textbf{0{,}041} & 0{,}144 & 0{,}143 & \textbf{0{,}127} & 0{,}657 & 0{,}656 & \textbf{0{,}407} & 0{,}833 & 0{,}830 \\
+    \quad LTW-T & 0{,}197 & \textbf{0{,}197} & \textbf{0{,}037} & 0{,}198 & \textbf{0{,}198} & \textbf{0{,}160} & 1{,}297 & \textbf{1{,}290} & \textbf{0{,}507} & 0{,}800 & 0{,}800 \\
+    \quad VK & 0{,}142 & 0{,}143 & \textit{0{,}189} & 0{,}164 & \textit{0{,}165} & \textit{0{,}181} & 1{,}596 & \textit{1{,}597} & \textbf{0{,}565} & 0{,}823 & 0{,}823 \\
+    \quad VK-T & 0{,}133 & \textbf{0{,}121} & \textit{0{,}189} & 0{,}155 & \textit{0{,}155} & \textit{0{,}177} & 1{,}274 & \textit{1{,}274} & \textbf{0{,}558} & 0{,}830 & 0{,}830 \\
+    \multicolumn{12}{l}{\textit{Shieldstral}} \\
+    \quad LTW (N) & 0{,}083 & 0{,}084 & \textbf{0{,}042} & 0{,}118 & 0{,}120 & \textbf{0{,}112} & 0{,}443 & \textit{0{,}463} & \textbf{0{,}358} & 0{,}859 & 0{,}859 \\
+    \quad LTW (H) & 0{,}076 & 0{,}083 & 0{,}056 & 0{,}116 & 0{,}116 & 0{,}112 & 0{,}405 & \textit{0{,}418} & \textbf{0{,}356} & 0{,}859 & 0{,}852 \\
+    \midrule
+    \multicolumn{12}{l}{\textbf{SC-Teilmenge} ($n = 299$)} \\
+    \multicolumn{12}{l}{\textit{Nemotron}} \\
+    \quad LTW & 0{,}141 & 0{,}146 & \textbf{0{,}080} & 0{,}159 & 0{,}158 & \textbf{0{,}137} & 0{,}723 & 0{,}722 & \textbf{0{,}436} & 0{,}816 & 0{,}816 \\
+    \quad LTW-T & 0{,}201 & \textbf{0{,}201} & \textbf{0{,}044} & 0{,}203 & \textbf{0{,}202} & \textbf{0{,}164} & 1{,}337 & 1{,}329 & \textbf{0{,}517} & 0{,}796 & 0{,}796 \\
+    \quad VK & 0{,}156 & 0{,}156 & 0{,}189 & 0{,}176 & \textit{0{,}177} & 0{,}188 & 1{,}740 & \textit{1{,}742} & \textbf{0{,}586} & 0{,}809 & 0{,}809 \\
+    \quad VK-T & 0{,}146 & \textbf{0{,}128} & 0{,}183 & 0{,}160 & \textit{0{,}160} & 0{,}179 & 1{,}294 & \textit{1{,}294} & \textbf{0{,}562} & 0{,}823 & 0{,}823 \\
+    \multicolumn{12}{l}{\textit{Nemotron, Self-Consistency (Think)}} \\
+    \quad Consistency & 0{,}079 & 0{,}093 & 0{,}071 & 0{,}119 & 0{,}119 & \textit{0{,}133} & 0{,}864 & 0{,}863 & \textbf{0{,}423} & 0{,}829 & 0{,}839 \\
+    \quad Avg-Conf & 0{,}083 & 0{,}089 & 0{,}066 & 0{,}119 & 0{,}119 & 0{,}132 & 0{,}863 & 0{,}862 & \textbf{0{,}420} & 0{,}833 & 0{,}836 \\
+    \quad Soft Vote & 0{,}081 & 0{,}089 & 0{,}107 & 0{,}119 & 0{,}119 & 0{,}126 & 0{,}600 & 0{,}600 & \textbf{0{,}424} & 0{,}833 & 0{,}836 \\
+    \multicolumn{12}{l}{\textit{Shieldstral}} \\
+    \quad LTW (N) & 0{,}093 & 0{,}092 & 0{,}056 & 0{,}118 & \textit{0{,}122} & 0{,}114 & 0{,}444 & \textit{0{,}473} & \textbf{0{,}368} & 0{,}866 & 0{,}853 \\
+    \quad LTW (H) & 0{,}079 & 0{,}095 & 0{,}080 & 0{,}113 & 0{,}114 & 0{,}114 & 0{,}389 & \textit{0{,}410} & 0{,}362 & 0{,}860 & 0{,}849 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
