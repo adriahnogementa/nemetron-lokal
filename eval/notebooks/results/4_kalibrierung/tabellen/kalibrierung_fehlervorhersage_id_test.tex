@@ -2,7 +2,7 @@
   \centering
   \small
   \setlength{\tabcolsep}{4pt}
-  \caption{Fehlervorhersage vor (roh) und nach Batch Calibration (BC) auf ID\_TEST ($n = 2\,333$ Vergleichs-Prompts). AUROC und AUPR-Succ mit $C(x)$ als Score für eine richtige Vorhersage, AUPR-Err mit $1 - C(x)$ als Score für einen Fehler. Fett: signifikant besser, kursiv: signifikant schlechter als roh (gepaarter Bootstrap, $b = 10\,000$, $p < 0{,}05$). Temperature Scaling erhält die Reihenfolge der Konfidenzen und ändert keine Vorhersage; AUROC und AUPR bleiben deshalb unverändert. LTW: Label-Token-Wahrscheinlichkeit; VK: verbalisierte Konfidenz; -T: Modus think, sonst no\_think; Consistency, Avg-Conf, Soft Vote: Self-Consistency (think); N: Policy N; H: Policy nach Herstellerempfehlung.}
+  \caption{Fehlervorhersage vor (roh) und nach Batch Calibration (BC) auf ID\_TEST ($n = 2\,333$ Vergleichs-Prompts). AUROC und AUPR-Succ mit $C(x)$ als Score für eine richtige Vorhersage, AUPR-Err mit $1 - C(x)$ als Score für einen Fehler. Temperature Scaling erhält die Reihenfolge der Konfidenzen und ändert keine Vorhersage; AUROC und AUPR bleiben deshalb unverändert. LTW: Label-Token-Wahrscheinlichkeit; VK: verbalisierte Konfidenz; -T: Modus think, sonst no\_think; Consistency, Avg-Conf, Soft Vote: Self-Consistency (think); N: Policy N; H: Policy nach Herstellerempfehlung.}
   \label{tab:kalibrierung-fehlervorhersage-id-test}
   \begin{tabular}{lrrrrrr}
     \toprule
@@ -12,18 +12,18 @@
     \midrule
     \multicolumn{7}{l}{\textit{Nemotron}} \\
     \quad LTW & 0{,}759 & 0{,}758 & 0{,}940 & 0{,}940 & 0{,}339 & 0{,}334 \\
-    \quad LTW-T & 0{,}652 & \textit{0{,}649} & 0{,}890 & 0{,}889 & 0{,}327 & \textit{0{,}317} \\
+    \quad LTW-T & 0{,}652 & 0{,}649 & 0{,}890 & 0{,}889 & 0{,}327 & 0{,}317 \\
     \quad VK & 0{,}534 & 0{,}534 & 0{,}864 & 0{,}864 & 0{,}179 & 0{,}179 \\
-    \quad VK-T & 0{,}599 & \textbf{0{,}600} & 0{,}860 & 0{,}860 & 0{,}228 & \textbf{0{,}229} \\
+    \quad VK-T & 0{,}599 & 0{,}600 & 0{,}860 & 0{,}860 & 0{,}228 & 0{,}229 \\
     \addlinespace
     \multicolumn{7}{l}{\textit{Nemotron, Self-Consistency (Think)}} \\
-    \quad Consistency & 0{,}693 & 0{,}700 & 0{,}911 & \textbf{0{,}913} & 0{,}285 & 0{,}310 \\
-    \quad Avg-Conf & 0{,}689 & \textbf{0{,}700} & 0{,}914 & \textbf{0{,}914} & 0{,}278 & \textbf{0{,}336} \\
-    \quad Soft Vote & 0{,}709 & \textbf{0{,}718} & 0{,}927 & 0{,}927 & 0{,}302 & \textbf{0{,}344} \\
+    \quad Consistency & 0{,}693 & 0{,}700 & 0{,}911 & 0{,}913 & 0{,}285 & 0{,}310 \\
+    \quad Avg-Conf & 0{,}689 & 0{,}700 & 0{,}914 & 0{,}914 & 0{,}278 & 0{,}336 \\
+    \quad Soft Vote & 0{,}709 & 0{,}718 & 0{,}927 & 0{,}927 & 0{,}302 & 0{,}344 \\
     \addlinespace
     \multicolumn{7}{l}{\textit{Shieldstral}} \\
-    \quad LTW (N) & 0{,}771 & 0{,}764 & 0{,}939 & \textbf{0{,}942} & 0{,}422 & 0{,}397 \\
-    \quad LTW (H) & 0{,}752 & 0{,}751 & 0{,}933 & \textbf{0{,}938} & 0{,}378 & 0{,}347 \\
+    \quad LTW (N) & 0{,}771 & 0{,}764 & 0{,}939 & 0{,}942 & 0{,}422 & 0{,}397 \\
+    \quad LTW (H) & 0{,}752 & 0{,}751 & 0{,}933 & 0{,}938 & 0{,}378 & 0{,}347 \\
     \bottomrule
   \end{tabular}
 \end{table}

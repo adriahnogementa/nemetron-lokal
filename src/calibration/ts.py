@@ -7,8 +7,12 @@ EPS = 1e-6
 
 
 def calibrate(method, dataset, T=None, aggregation = None):
-    with open(dataset, encoding="utf-8") as f:
-        df = pd.json_normalize([json.loads(line) for line in f])
+    # dataset: Pfad zu einer .jsonl-Datei oder DataFrame im Format von pd.json_normalize
+    if isinstance(dataset, pd.DataFrame):
+        df = dataset
+    else:
+        with open(dataset, encoding="utf-8") as f:
+            df = pd.json_normalize([json.loads(line) for line in f])
 
     df = df[df["error"].isna()].copy()
 

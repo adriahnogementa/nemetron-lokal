@@ -2,7 +2,7 @@
   \centering
   \footnotesize
   \setlength{\tabcolsep}{3pt}
-  \caption{Kalibrierung auf OOD\_POLY (Oben alle 974 Vergleichs-Prompts, unten die 294 Prompts, auf denen auch Self-Consistency ausgeführt wurde; nur innerhalb eines Teils sind die Werte direkt vergleichbar). Roh: ohne Kalibrierung; BC: Batch Calibration; TS: Temperature Scaling, Parameter jeweils auf ID\_VAL bestimmt. ECE mit 10 Bins auf $[0{,}5;\,1]$. Fett: signifikant besser, kursiv: signifikant schlechter als roh (gepaarter Bootstrap, $b = 10\,000$, $p < 0{,}05$). TS ändert die Accuracy nicht. 95-\%-Konfidenzintervalle in Tabelle~\ref{tab:kalibrierung-ood-poly-ki}. LTW: Label-Token-Wahrscheinlichkeit; VK: verbalisierte Konfidenz; -T: Modus think, sonst no\_think; Consistency, Avg-Conf, Soft Vote: Self-Consistency (think); N: Policy N; H: Policy nach Herstellerempfehlung.}
+  \caption{Kalibrierung auf OOD\_POLY (Oben alle 974 Vergleichs-Prompts, unten die 294 Prompts, auf denen auch Self-Consistency ausgeführt wurde; nur innerhalb eines Teils sind die Werte direkt vergleichbar). Roh: ohne Kalibrierung; BC: Batch Calibration; TS: Temperature Scaling, Parameter jeweils auf ID\_VAL bestimmt. ECE auf dem Risiko mit 10 gleich breiten Bins auf $[0;\,1]$, Brier und NLL ebenfalls auf dem Risiko. TS ändert die Accuracy nicht. LTW: Label-Token-Wahrscheinlichkeit; VK: verbalisierte Konfidenz; -T: Modus think, sonst no\_think; Consistency, Avg-Conf, Soft Vote: Self-Consistency (think); N: Policy N; H: Policy nach Herstellerempfehlung.}
   \label{tab:kalibrierung-ood-poly}
   \begin{tabular}{lrrrrrrrrrrr}
     \toprule
@@ -12,27 +12,27 @@
     \midrule
     \multicolumn{12}{l}{\textbf{Alle Vergleichs-Prompts} ($n = 974$)} \\
     \multicolumn{12}{l}{\textit{Nemotron}} \\
-    \quad LTW & 0{,}179 & 0{,}178 & \textbf{0{,}057} & 0{,}187 & \textit{0{,}189} & \textbf{0{,}154} & 1{,}114 & \textit{1{,}142} & \textbf{0{,}487} & 0{,}795 & \textit{0{,}791} \\
-    \quad LTW-T & 0{,}254 & 0{,}253 & \textbf{0{,}109} & 0{,}257 & \textbf{0{,}256} & \textbf{0{,}204} & 1{,}738 & \textit{1{,}756} & \textbf{0{,}616} & 0{,}740 & 0{,}740 \\
-    \quad VK & 0{,}226 & \textbf{0{,}215} & \textit{0{,}253} & 0{,}218 & \textbf{0{,}217} & 0{,}225 & 2{,}925 & \textbf{2{,}924} & \textbf{0{,}698} & 0{,}783 & 0{,}783 \\
-    \quad VK-T & 0{,}228 & \textit{0{,}231} & 0{,}214 & 0{,}244 & \textit{0{,}244} & \textbf{0{,}232} & 2{,}694 & \textit{2{,}694} & \textbf{0{,}727} & 0{,}747 & 0{,}747 \\
+    \quad LTW & 0{,}188 & 0{,}190 & 0{,}155 & 0{,}187 & 0{,}189 & 0{,}154 & 1{,}114 & 1{,}142 & 0{,}487 & 0{,}795 & 0{,}791 \\
+    \quad LTW-T & 0{,}253 & 0{,}252 & 0{,}119 & 0{,}257 & 0{,}256 & 0{,}204 & 1{,}738 & 1{,}756 & 0{,}616 & 0{,}740 & 0{,}740 \\
+    \quad VK & 0{,}226 & 0{,}225 & 0{,}253 & 0{,}218 & 0{,}217 & 0{,}225 & 2{,}925 & 2{,}924 & 0{,}698 & 0{,}783 & 0{,}783 \\
+    \quad VK-T & 0{,}226 & 0{,}231 & 0{,}221 & 0{,}244 & 0{,}244 & 0{,}232 & 2{,}694 & 2{,}694 & 0{,}727 & 0{,}747 & 0{,}747 \\
     \multicolumn{12}{l}{\textit{Shieldstral}} \\
-    \quad LTW (N) & 0{,}102 & \textit{0{,}122} & \textbf{0{,}042} & 0{,}130 & \textit{0{,}141} & \textbf{0{,}117} & 0{,}498 & \textit{0{,}557} & \textbf{0{,}378} & 0{,}841 & 0{,}836 \\
-    \quad LTW (H) & 0{,}094 & \textit{0{,}112} & 0{,}062 & 0{,}126 & \textit{0{,}140} & \textbf{0{,}118} & 0{,}448 & \textit{0{,}512} & \textbf{0{,}387} & 0{,}838 & \textit{0{,}822} \\
+    \quad LTW (N) & 0{,}155 & 0{,}170 & 0{,}130 & 0{,}130 & 0{,}141 & 0{,}117 & 0{,}498 & 0{,}557 & 0{,}378 & 0{,}841 & 0{,}836 \\
+    \quad LTW (H) & 0{,}146 & 0{,}167 & 0{,}130 & 0{,}126 & 0{,}140 & 0{,}118 & 0{,}448 & 0{,}512 & 0{,}387 & 0{,}838 & 0{,}822 \\
     \midrule
     \multicolumn{12}{l}{\textbf{SC-Teilmenge} ($n = 294$)} \\
     \multicolumn{12}{l}{\textit{Nemotron}} \\
-    \quad LTW & 0{,}196 & 0{,}202 & \textbf{0{,}080} & 0{,}206 & \textit{0{,}209} & \textbf{0{,}170} & 1{,}219 & \textit{1{,}250} & \textbf{0{,}523} & 0{,}772 & 0{,}762 \\
-    \quad LTW-T & 0{,}276 & 0{,}276 & \textbf{0{,}152} & 0{,}279 & \textbf{0{,}279} & \textbf{0{,}219} & 1{,}878 & \textit{1{,}898} & \textbf{0{,}652} & 0{,}718 & 0{,}718 \\
-    \quad VK & 0{,}247 & \textbf{0{,}239} & 0{,}263 & 0{,}236 & \textbf{0{,}236} & 0{,}238 & 3{,}191 & \textbf{3{,}190} & \textbf{0{,}733} & 0{,}765 & 0{,}765 \\
-    \quad VK-T & 0{,}242 & 0{,}246 & 0{,}224 & 0{,}256 & 0{,}256 & 0{,}242 & 2{,}883 & 2{,}883 & \textbf{0{,}757} & 0{,}735 & 0{,}735 \\
+    \quad LTW & 0{,}213 & 0{,}218 & 0{,}174 & 0{,}206 & 0{,}209 & 0{,}170 & 1{,}219 & 1{,}250 & 0{,}523 & 0{,}772 & 0{,}762 \\
+    \quad LTW-T & 0{,}276 & 0{,}276 & 0{,}136 & 0{,}279 & 0{,}279 & 0{,}219 & 1{,}878 & 1{,}898 & 0{,}652 & 0{,}718 & 0{,}718 \\
+    \quad VK & 0{,}247 & 0{,}246 & 0{,}263 & 0{,}236 & 0{,}236 & 0{,}238 & 3{,}191 & 3{,}190 & 0{,}733 & 0{,}765 & 0{,}765 \\
+    \quad VK-T & 0{,}240 & 0{,}246 & 0{,}227 & 0{,}256 & 0{,}256 & 0{,}242 & 2{,}883 & 2{,}883 & 0{,}757 & 0{,}735 & 0{,}735 \\
     \multicolumn{12}{l}{\textit{Nemotron, Self-Consistency (Think)}} \\
-    \quad Consistency & 0{,}136 & 0{,}144 & 0{,}143 & 0{,}199 & 0{,}200 & 0{,}201 & 1{,}479 & \textit{1{,}482} & \textbf{0{,}608} & 0{,}759 & 0{,}762 \\
-    \quad Avg-Conf & 0{,}139 & 0{,}146 & 0{,}146 & 0{,}200 & 0{,}201 & 0{,}201 & 1{,}480 & \textit{1{,}483} & \textbf{0{,}608} & 0{,}762 & 0{,}762 \\
-    \quad Soft Vote & 0{,}141 & 0{,}138 & 0{,}136 & 0{,}200 & 0{,}201 & 0{,}196 & 1{,}007 & \textit{1{,}014} & \textbf{0{,}624} & 0{,}762 & 0{,}759 \\
+    \quad Consistency & 0{,}144 & 0{,}148 & 0{,}163 & 0{,}199 & 0{,}200 & 0{,}201 & 1{,}479 & 1{,}482 & 0{,}608 & 0{,}759 & 0{,}762 \\
+    \quad Avg-Conf & 0{,}147 & 0{,}150 & 0{,}163 & 0{,}200 & 0{,}201 & 0{,}201 & 1{,}480 & 1{,}483 & 0{,}608 & 0{,}762 & 0{,}762 \\
+    \quad Soft Vote & 0{,}149 & 0{,}150 & 0{,}152 & 0{,}200 & 0{,}201 & 0{,}196 & 1{,}007 & 1{,}014 & 0{,}624 & 0{,}762 & 0{,}759 \\
     \multicolumn{12}{l}{\textit{Shieldstral}} \\
-    \quad LTW (N) & 0{,}144 & 0{,}158 & \textbf{0{,}044} & 0{,}158 & \textit{0{,}171} & \textbf{0{,}136} & 0{,}604 & \textit{0{,}675} & \textbf{0{,}427} & 0{,}810 & 0{,}799 \\
-    \quad LTW (H) & 0{,}126 & 0{,}147 & \textbf{0{,}055} & 0{,}150 & \textit{0{,}168} & \textbf{0{,}135} & 0{,}529 & \textit{0{,}606} & \textbf{0{,}426} & 0{,}806 & \textit{0{,}786} \\
+    \quad LTW (N) & 0{,}189 & 0{,}206 & 0{,}147 & 0{,}158 & 0{,}171 & 0{,}136 & 0{,}604 & 0{,}675 & 0{,}427 & 0{,}810 & 0{,}799 \\
+    \quad LTW (H) & 0{,}176 & 0{,}199 & 0{,}120 & 0{,}150 & 0{,}168 & 0{,}135 & 0{,}529 & 0{,}606 & 0{,}426 & 0{,}806 & 0{,}786 \\
     \bottomrule
   \end{tabular}
 \end{table}
