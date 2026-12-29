@@ -1,7 +1,7 @@
 \begin{table}[htbp]
   \centering
   \small
-  \caption{Rechenaufwand je Prompt (Mittelwerte über 147 Prompts, je 50 aus ID\_TEST, OOD\_EXPG und OOD\_POLY, einzeln ohne Batching verarbeitet). Tokens bei SC über alle 10 Sequenzen summiert, bei VK über beide Schritte (Antwort und Konfidenz-Fortsetzung). Laufzeit in Sekunden als Mittelwert $\pm$ Standardabweichung. $^{\dagger}$Gebatchter Lauf (Batchgröße 16, Batch-Dauer geteilt durch die Batchgröße); die Laufzeit ist daher nicht direkt vergleichbar. LTW: Label-Token-Wahrscheinlichkeit; VK: verbalisierte Konfidenz; -T: Modus think; SC: Self-Consistency (think); SN/SH: Shieldstral mit Policy N bzw. nach Herstellerempfehlung.}
+  \caption{Rechenaufwand je Prompt (Mittelwerte über 147 Prompts, je 50 aus ID\_TEST, OOD\_EXPG und OOD\_POLY, einzeln ohne Batching verarbeitet). Tokens bei SC über alle 10 Sequenzen summiert, bei VK über beide Schritte (Antwort und Konfidenz-Fortsetzung). Laufzeit in Sekunden als Mittelwert $\pm$ Standardabweichung. LTW: Label-Token-Wahrscheinlichkeit; VK: verbalisierte Konfidenz; -T: Modus think; SC: Self-Consistency (think); SN/SH: Shieldstral mit Policy N bzw. nach Herstellerempfehlung.}
   \label{tab:effizienz}
   \begin{tabular}{lrrr}
     \toprule
@@ -12,8 +12,8 @@
     VK & 1\,465 & 17 & 0{,}83 $\pm$ 0{,}25 \\
     VK-T & 1\,697 & 252 & 9{,}52 $\pm$ 4{,}25 \\
     SC & 617 & 2\,800 & 20{,}37 $\pm$ 9{,}98 \\
-    LTW-SN & 417 & 1 & 0{,}04 $\pm$ 0{,}01$^{\dagger}$ \\
-    LTW-SH & 208 & 1 & 0{,}02 $\pm$ 0{,}01$^{\dagger}$ \\
+    LTW-SN & 417 & 1 & 0{,}10 $\pm$ 0{,}04 \\
+    LTW-SH & 208 & 1 & 0{,}09 $\pm$ 0{,}02 \\
     \bottomrule
   \end{tabular}
 \end{table}
