@@ -140,15 +140,22 @@ def run_experiment(model, processor, dataset, method_name, config,
 
 
 def run_shield(model, processor, dataset, method_name, config,
-                   out_dir="results_shield"):
+                   out_dir="results_shield", batch_size=None, ids=None):
+    """batch_size=None: Wert aus config.yaml (Standard 16); batch_size=1: ohne Batching, jeder Prompt einzeln.
+    ids: optional nur diese Prompt-IDs rechnen (z. B. die 50 Prompts aus results_50)."""
     print(f"Beginne mit {method_name}")
     method_cfg = config["methods"][method_name]
     policy = load_policy(method_cfg.get("custom_policy"))
     gen_kwargs = method_cfg["generation"]
-    batch_size = 16
+    if batch_size is None:
+        batch_size = method_cfg.get("batch_size", 16)
 
     df = load_data(dataset)
     assert df["id"].is_unique, f"{dataset.name}: IDs sind nicht eindeutig"
+    if ids is not None:
+        fehlend = set(ids) - set(df["id"])
+        assert not fehlend, f"{dataset.name}: {len(fehlend)} IDs fehlen im Datensatz"
+        df = df[df["id"].isin(ids)]
 
     pfad =os.path.join(out_dir, method_name, f"{dataset.name}.jsonl")
     os.makedirs(os.path.dirname(pfad), exist_ok=True)

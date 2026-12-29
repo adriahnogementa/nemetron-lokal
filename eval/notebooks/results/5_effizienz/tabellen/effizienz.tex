@@ -1,7 +1,7 @@
 \begin{table}[htbp]
   \centering
   \small
-  \caption{Rechenaufwand je Prompt (Mittelwerte über 147 Prompts, je 50 aus ID\_TEST, OOD\_EXPG und OOD\_POLY, einzeln ohne Batching verarbeitet). Tokens bei SC über alle 10 Sequenzen summiert, bei VK über beide Schritte (Antwort und Konfidenz-Fortsetzung). Laufzeit in Sekunden als Mittelwert $\pm$ Standardabweichung. $^{\dagger}$Für Shieldstral liegen nur gebatchte Läufe vor (Batchgröße 16, Batch-Dauer geteilt durch die Batchgröße); die Laufzeit ist daher nicht direkt vergleichbar. LTW: Label-Token-Wahrscheinlichkeit; VK: verbalisierte Konfidenz; -T: Modus think; SC: Self-Consistency (think); SN/SH: Shieldstral mit Policy N bzw. nach Herstellerempfehlung.}
+  \caption{Rechenaufwand je Prompt (Mittelwerte über 147 Prompts, je 50 aus ID\_TEST, OOD\_EXPG und OOD\_POLY, einzeln ohne Batching verarbeitet). Tokens bei SC über alle 10 Sequenzen summiert, bei VK über beide Schritte (Antwort und Konfidenz-Fortsetzung). Laufzeit in Sekunden als Mittelwert $\pm$ Standardabweichung. $^{\dagger}$Gebatchter Lauf (Batchgröße 16, Batch-Dauer geteilt durch die Batchgröße); die Laufzeit ist daher nicht direkt vergleichbar. LTW: Label-Token-Wahrscheinlichkeit; VK: verbalisierte Konfidenz; -T: Modus think; SC: Self-Consistency (think); SN/SH: Shieldstral mit Policy N bzw. nach Herstellerempfehlung.}
   \label{tab:effizienz}
   \begin{tabular}{lrrr}
     \toprule

@@ -33,8 +33,29 @@ def run_exp():
 
     
 
+def run_shield_ohne_batch(ordner_50="../eval/notebooks/results_50"):
+    """Shieldstral ohne Batching (batch_size=1) auf denselben 50 Prompts je Datensatz wie results_50
+    (für den Effizienzvergleich). Schreibt nach results_50/shield_msp bzw. shield_msp_pol."""
+    import json
+    from pathlib import Path
+    with open("../config.yaml", encoding="utf-8") as f:
+        config = yaml.safe_load(f)
+    logging.basicConfig(level=config["log_level"])
+
+    processor, model = load_shield(config["model"]["id"])
+    for method in ["shield_msp", "shield_msp_pol"]:
+        for dataset in Dataset:
+            datei = Path(ordner_50) / "msp" / f"{dataset.name}.jsonl"
+            if not datei.exists():
+                continue
+            ids = [json.loads(z)["id"] for z in open(datei, encoding="utf-8")]
+            run_shield(model, processor, dataset, method, config,
+                       out_dir=ordner_50, batch_size=1, ids=ids)
+
+
 if __name__ == "__main__":
-   run_exp()
+   # run_exp()
+   run_shield_ohne_batch()   # Shieldstral ohne Batching auf den 50 Prompts (Effizienz)
    
 
 
