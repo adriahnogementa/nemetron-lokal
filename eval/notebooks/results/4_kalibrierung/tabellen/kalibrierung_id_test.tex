@@ -2,7 +2,7 @@
   \centering
   \footnotesize
   \setlength{\tabcolsep}{3pt}
-  \caption{Kalibrierung auf ID\_TEST ($n = 2\,333$ Vergleichs-Prompts). Roh: ohne Kalibrierung; BC: Batch Calibration; TS: Temperature Scaling, Parameter jeweils auf ID\_VAL bestimmt. ECE auf dem Risiko mit 10 gleich breiten Bins auf $[0;\,1]$, Brier und NLL ebenfalls auf dem Risiko. TS ändert die Accuracy nicht. LTW: Label-Token-Wahrscheinlichkeit; VK: verbalisierte Konfidenz; -T: Modus think, sonst no\_think; Consistency, Avg-Conf, Soft Vote: Self-Consistency (think); N: Policy N; H: Policy nach Herstellerempfehlung.}
+  \caption{Kalibrierung auf ID\_TEST ($n = 2\,333$ Vergleichs-Prompts). Roh: ohne Kalibrierung; BC: Batch Calibration; TS: Temperature Scaling, Parameter jeweils auf ID\_VAL bestimmt. ECE auf dem Risiko mit 15 gleich breiten Bins auf $[0;\,1]$, Brier und NLL ebenfalls auf dem Risiko. TS ändert die Accuracy nicht. LTW: Label-Token-Wahrscheinlichkeit; VK: verbalisierte Konfidenz; -T: Modus think, sonst no\_think; Consistency, Avg-Conf, Soft Vote: Self-Consistency (think); N: Policy N; H: Policy nach Herstellerempfehlung.}
   \label{tab:kalibrierung-id-test}
   \begin{tabular}{lrrrrrrrrrrr}
     \toprule
@@ -11,19 +11,19 @@
     Verfahren & roh & BC & TS & roh & BC & TS & roh & BC & TS & roh & BC \\
     \midrule
     \multicolumn{12}{l}{\textit{Nemotron}} \\
-    \quad LTW & 0{,}114 & 0{,}114 & 0{,}029 & 0{,}128 & 0{,}128 & 0{,}110 & 0{,}680 & 0{,}674 & 0{,}362 & 0{,}853 & 0{,}854 \\
-    \quad LTW-T & 0{,}167 & 0{,}167 & 0{,}028 & 0{,}168 & 0{,}168 & 0{,}135 & 1{,}052 & 1{,}042 & 0{,}437 & 0{,}828 & 0{,}828 \\
+    \quad LTW & 0{,}114 & 0{,}115 & 0{,}033 & 0{,}128 & 0{,}128 & 0{,}110 & 0{,}680 & 0{,}674 & 0{,}362 & 0{,}853 & 0{,}854 \\
+    \quad LTW-T & 0{,}167 & 0{,}167 & 0{,}033 & 0{,}168 & 0{,}168 & 0{,}135 & 1{,}052 & 1{,}042 & 0{,}437 & 0{,}828 & 0{,}828 \\
     \quad VK & 0{,}116 & 0{,}117 & 0{,}122 & 0{,}136 & 0{,}136 & 0{,}146 & 1{,}346 & 1{,}348 & 0{,}470 & 0{,}856 & 0{,}856 \\
     \quad VK-T & 0{,}122 & 0{,}122 & 0{,}147 & 0{,}151 & 0{,}151 & 0{,}162 & 1{,}096 & 1{,}096 & 0{,}511 & 0{,}833 & 0{,}833 \\
     \addlinespace
     \multicolumn{12}{l}{\textit{Nemotron, Self-Consistency (Think)}} \\
-    \quad Consistency & 0{,}077 & 0{,}074 & 0{,}065 & 0{,}116 & 0{,}116 & 0{,}124 & 0{,}921 & 0{,}919 & 0{,}400 & 0{,}857 & 0{,}856 \\
-    \quad Avg-Conf & 0{,}075 & 0{,}074 & 0{,}068 & 0{,}116 & 0{,}116 & 0{,}123 & 0{,}920 & 0{,}919 & 0{,}400 & 0{,}860 & 0{,}856 \\
-    \quad Soft Vote & 0{,}070 & 0{,}074 & 0{,}058 & 0{,}115 & 0{,}115 & 0{,}116 & 0{,}565 & 0{,}563 & 0{,}386 & 0{,}860 & 0{,}857 \\
+    \quad Consistency & 0{,}077 & 0{,}075 & 0{,}066 & 0{,}116 & 0{,}116 & 0{,}124 & 0{,}921 & 0{,}919 & 0{,}400 & 0{,}857 & 0{,}856 \\
+    \quad Avg-Conf & 0{,}080 & 0{,}076 & 0{,}066 & 0{,}116 & 0{,}116 & 0{,}123 & 0{,}920 & 0{,}919 & 0{,}400 & 0{,}860 & 0{,}856 \\
+    \quad Soft Vote & 0{,}080 & 0{,}075 & 0{,}057 & 0{,}115 & 0{,}115 & 0{,}116 & 0{,}565 & 0{,}563 & 0{,}386 & 0{,}860 & 0{,}857 \\
     \addlinespace
     \multicolumn{12}{l}{\textit{Shieldstral}} \\
-    \quad LTW (N) & 0{,}122 & 0{,}104 & 0{,}091 & 0{,}128 & 0{,}120 & 0{,}120 & 0{,}506 & 0{,}471 & 0{,}385 & 0{,}832 & 0{,}845 \\
-    \quad LTW (H) & 0{,}135 & 0{,}116 & 0{,}109 & 0{,}135 & 0{,}125 & 0{,}126 & 0{,}558 & 0{,}512 & 0{,}399 & 0{,}829 & 0{,}843 \\
+    \quad LTW (N) & 0{,}124 & 0{,}106 & 0{,}094 & 0{,}128 & 0{,}120 & 0{,}120 & 0{,}506 & 0{,}471 & 0{,}385 & 0{,}832 & 0{,}845 \\
+    \quad LTW (H) & 0{,}137 & 0{,}116 & 0{,}109 & 0{,}135 & 0{,}125 & 0{,}126 & 0{,}558 & 0{,}512 & 0{,}399 & 0{,}829 & 0{,}843 \\
     \bottomrule
   \end{tabular}
 \end{table}
